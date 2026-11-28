@@ -1,0 +1,16 @@
+version: 2
+updates:
+  # NuGet packages (LibVLCSharp, VLC runtime, BouncyCastle)
+  - package-ecosystem: nuget
+    directory: /src/CastScreen
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+
+  # Actions used by the GitHub workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: [dependencies]

@@ -1,0 +1,41 @@
+name: CI
+
+# Builds every push to main and every pull request.
+# The "build" job is a required check before a pull request can be merged.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Build (warnings are errors)
+        run: dotnet build src/CastScreen -c Release -r win-x64 -warnaserror
+
+      - name: Check every language file has the same keys
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem src/CastScreen/Localization/Strings.*.xaml
+          $keys = @{}
+          foreach ($f in $files) {
+            $keys[$f.Name] = [regex]::Matches((Get-Content $f -Raw), 'x:Key="([^"]+)"') | ForEach-Object { $_.Groups[1].Value } | Sort-Object
+          }
+          $reference = $keys['Strings.en.xaml']
+          $bad = $false
+          foreach ($name in $keys.Keys) {
+            $diff = Compare-Object $reference $keys[$name]
+            if ($diff) { Write-Host "::error file=src/CastScreen/Localization/$name::keys differ from Strings.en.xaml: $($diff.InputObject -join ', ')"; $bad = $true }
+          }
+          if ($bad) { exit 1 }
+          Write-Host "$($files.Count) language files, $($reference.Count) keys each"

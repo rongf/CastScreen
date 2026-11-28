@@ -1,0 +1,73 @@
+name: Bug report / 问题报告
+description: Something doesn't work as expected. / 功能不正常。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please check [existing issues](https://github.com/rongf/CastScreen/issues) first.
+        For questions ("how do I…?"), please use [Discussions](https://github.com/rongf/CastScreen/discussions) instead.
+        **Security problems: do not open a public issue — see [SECURITY.md](https://github.com/rongf/CastScreen/blob/main/SECURITY.md).**
+
+        感谢反馈！请先搜索已有问题；使用疑问请到 Discussions；安全问题请勿公开提交，见 SECURITY.md。
+  - type: input
+    id: version
+    attributes:
+      label: CastScreen version / 版本
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows
+    attributes:
+      label: Windows version / Windows 版本
+      placeholder: "Windows 11 24H2"
+    validations:
+      required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: Casting method / 投屏方式
+      options:
+        - AirPlay
+        - DLNA
+        - Miracast
+        - Not related to casting / 与投屏无关
+    validations:
+      required: true
+  - type: input
+    id: sender
+    attributes:
+      label: Sending device and app / 发送设备和 App
+      description: e.g. iPad Air 5 (iPadOS 18.1), Android phone + Bilibili, Windows 11 laptop (Win+K)
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 重现步骤
+      placeholder: |
+        1. Select AirPlay
+        2. Start screen mirroring on the iPad
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What happened, and what you expected / 实际结果与预期
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log / 日志
+      description: |
+        Click "Log" in the app, or attach `%AppData%\CastScreen\castscreen.log`.
+        **The log contains your IP addresses and device names — remove anything you don't want to share.**
+        点界面右上角“日志”，或附上 %AppData%\CastScreen\castscreen.log。日志里有 IP 地址和设备名，请先删除不想公开的内容。
+      render: text
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or anything else / 截图或其它信息

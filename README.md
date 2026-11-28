@@ -14,6 +14,14 @@ Simple interface, window or fullscreen playback, choice of monitor, picture crop
 
 ---
 
+## Download
+
+Get the latest zip from [Releases](https://github.com/rongf/CastScreen/releases), extract the whole `CastScreen` folder and run `CastScreen.exe`
+(requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), see below).
+
+If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. Releases are not code-signed yet,
+so Windows SmartScreen warns about them; see [Code signing policy](#code-signing-policy).
+
 ## Requirements to run
 
 | Item | Requirement |
@@ -110,6 +118,27 @@ dist/                        Publish output
 - Only one casting method runs at a time, each playing one stream; a new cast replaces the current one.
 - Miracast shows its picture in Windows' "Wireless Display" window, so this app's player and cropping don't apply to it (use `Win + Shift + Enter` for fullscreen).
 - UI translations other than Simplified Chinese and English have not been reviewed by native speakers. Improvements are welcome.
+
+## Contributing
+
+Bug reports, translations and code are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md).
+Questions go to [Discussions](https://github.com/rongf/CastScreen/discussions); security problems should be reported privately (see [SECURITY.md](SECURITY.md)).
+This project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
+
+## Code signing policy
+
+Releases are built from this repository by [GitHub Actions](.github/workflows/release.yml); nothing is built or signed on a personal computer.
+Signing is being set up with SignPath Foundation (application pending); until then releases are unsigned.
+Once approved: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- Committers and reviewers: [rongf](https://github.com/rongf)
+- Approvers: [rongf](https://github.com/rongf)
+
+Changes from anyone else are merged only through reviewed pull requests, and every signed release is approved manually.
+Only CastScreen's own binaries (`CastScreen.exe`, `CastScreen.dll`) are signed; third-party libraries are shipped unchanged.
+
+**Privacy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
+CastScreen only answers devices on your local network that you cast from, and only plays the addresses those devices send it.
 
 ## License
 

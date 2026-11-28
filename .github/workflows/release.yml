@@ -1,0 +1,104 @@
+name: Release
+
+# Builds a release when a version tag is pushed (e.g. `git tag v1.1.0 && git push origin v1.1.0`),
+# signs it with SignPath when that is configured, and attaches the zip to a GitHub release.
+#
+# Code signing (SignPath Foundation) is used only when the repository variable
+# SIGNPATH_ORGANIZATION_ID is set. Required configuration (Settings → Secrets and variables → Actions):
+#   secret   SIGNPATH_API_TOKEN          API token of a SignPath user with submitter rights
+#   variable SIGNPATH_ORGANIZATION_ID    SignPath organization ID
+#   variable SIGNPATH_PROJECT_SLUG       e.g. CastScreen
+#   variable SIGNPATH_SIGNING_POLICY     e.g. release-signing
+# Until then, releases are published unsigned.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    runs-on: windows-latest   # SignPath requires GitHub-hosted runners for open-source projects
+    permissions:
+      contents: write   # create the GitHub release
+      actions: read     # SignPath reads the workflow artifact
+    env:
+      SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Version from tag
+        id: ver
+        shell: pwsh
+        run: |
+          $v = "${{ github.ref_name }}".TrimStart('v')
+          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must look like v1.2.3, got ${{ github.ref_name }}" }
+          "version=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Publish
+        run: dotnet publish src/CastScreen -c Release -r win-x64 --self-contained false -p:Version=${{ steps.ver.outputs.version }} -warnaserror -o dist
+
+      - name: Remove debug symbols
+        shell: pwsh
+        run: Get-ChildItem dist -Recurse -Filter *.pdb | Remove-Item
+
+      # ---------- Code signing (only when SignPath is configured) ----------
+      - name: Upload unsigned build for signing
+        if: env.SIGNING == 'true'
+        id: upload-unsigned
+        uses: actions/upload-artifact@v4
+        with:
+          name: CastScreen-unsigned
+          path: dist/
+
+      - name: Sign with SignPath (needs manual approval in SignPath)
+        if: env.SIGNING == 'true'
+        uses: signpath/github-action-submit-signing-request@v3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY }}
+          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 86400   # leave a day for the manual approval
+          output-artifact-directory: signed
+          parameters: |
+            version: "${{ steps.ver.outputs.version }}"
+
+      - name: Use signed files
+        if: env.SIGNING == 'true'
+        shell: pwsh
+        run: |
+          Remove-Item dist -Recurse -Force
+          Move-Item signed dist
+
+      # ---------- Package and publish ----------
+      - name: Zip
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory pkg/CastScreen -Force | Out-Null
+          Copy-Item dist/* pkg/CastScreen -Recurse
+          Compress-Archive pkg/CastScreen CastScreen-${{ steps.ver.outputs.version }}-win-x64.zip -CompressionLevel Optimal
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: pwsh
+        run: |
+          $zip = "CastScreen-${{ steps.ver.outputs.version }}-win-x64.zip"
+          $signed = if ($env:SIGNING -eq 'true') { 'This build is code-signed (SignPath Foundation).' } else { 'This build is not code-signed yet: if Windows shows "Windows protected your PC", click **More info → Run anyway**.' }
+          $notes = @"
+          Download **$zip**, extract the whole ``CastScreen`` folder and run ``CastScreen.exe``.
+          Requires Windows 10 / 11 (64-bit) and the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
+
+          $signed
+
+          See the [README](https://github.com/${{ github.repository }}#readme) for details.
+          "@
+          gh release create "${{ github.ref_name }}" $zip --title "CastScreen ${{ steps.ver.outputs.version }}" --notes $notes --verify-tag

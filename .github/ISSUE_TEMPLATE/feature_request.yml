@@ -1,0 +1,21 @@
+name: Feature request / 功能建议
+description: Suggest an improvement or a new feature. / 建议改进或新功能。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve? / 想解决什么问题？
+      description: Describe the situation, e.g. "When I cast from … I can't …".
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / 建议的做法
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives or workarounds you've tried / 试过的其它办法

@@ -14,6 +14,13 @@
 
 ---
 
+## 下载
+
+从 [Releases](https://github.com/rongf/CastScreen/releases) 下载最新的 zip，解压整个 `CastScreen` 文件夹，运行 `CastScreen.exe`
+（需要 [.NET 10 桌面运行时](https://dotnet.microsoft.com/download/dotnet/10.0)，见下文）。
+
+如果 Windows 提示 **“Windows 已保护你的电脑”**，点 **更多信息 → 仍要运行**。目前发布的版本还没有代码签名，所以 SmartScreen 会提示；见[代码签名策略](#代码签名策略code-signing-policy)。
+
 ## 运行需要什么
 
 | 项目 | 要求 |
@@ -110,6 +117,25 @@ dist/                        发布输出
 - 同一时间只运行一种投屏方式，每种只播放一路；新的投屏会替换当前播放。
 - Miracast 的画面显示在系统“无线显示器”窗口里，本程序的播放窗口、裁剪对它无效（全屏用 `Win + Shift + Enter`）。
 - 界面翻译（除简体中文、英文外）未经母语者审校。欢迎提交改进。
+
+## 参与贡献
+
+欢迎报告问题、改进翻译和提交代码：见 [CONTRIBUTING.md](CONTRIBUTING.md)。
+使用疑问请到 [Discussions](https://github.com/rongf/CastScreen/discussions)；安全问题请私下报告（见 [SECURITY.md](SECURITY.md)）。本项目遵守[行为准则](CODE_OF_CONDUCT.md)。
+
+## 代码签名策略（Code signing policy）
+
+发布版本由本仓库的 [GitHub Actions](.github/workflows/release.yml) 构建，不在个人电脑上构建或签名。
+正在申请 SignPath Foundation 的免费签名（审核中），在此之前发布的版本没有签名。
+通过后：Free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
+
+- 提交者和审核者：[rongf](https://github.com/rongf)
+- 签名批准者：[rongf](https://github.com/rongf)
+
+其他人的修改只能通过经过审核的 pull request 合并，每次签名发布都需要人工批准。只签名 CastScreen 自己的文件（`CastScreen.exe`、`CastScreen.dll`），第三方库保持原样。
+
+**隐私：** 除非用户或安装、运行本程序的人明确要求，本程序不会向其它联网系统传送任何信息。
+CastScreen 只应答局域网里向它投屏的设备，也只播放这些设备发来的地址。
 
 ## 许可
 
