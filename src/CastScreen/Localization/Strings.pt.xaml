@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Janela principal -->
+    <sys:String x:Key="Main.Subtitle">Este PC: {0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">Sem rede</sys:String>
+    <sys:String x:Key="Main.LargeText">Texto grande</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">Modo de texto grande: amplia todos os textos e botões; clique de novo para voltar</sys:String>
+    <sys:String x:Key="Main.Help">Ajuda</sys:String>
+    <sys:String x:Key="Main.Log">Registro</sys:String>
+    <sys:String x:Key="Main.DeviceName">Nome</sys:String>
+    <sys:String x:Key="Main.AutoStart">Receber ao iniciar</sys:String>
+    <sys:String x:Key="Main.Mode">Exibição</sys:String>
+    <sys:String x:Key="Main.Window">Janela</sys:String>
+    <sys:String x:Key="Main.Fullscreen">Tela cheia</sys:String>
+    <sys:String x:Key="Main.Screen">Tela</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">Igual a esta janela</sys:String>
+    <sys:String x:Key="Main.ScreenItem">Tela {0}{1} ({2}×{3})</sys:String>
+    <sys:String x:Key="Main.Primary"> · principal</sys:String>
+    <sys:String x:Key="Main.Size">Tamanho</sys:String>
+    <sys:String x:Key="Main.Topmost">Sempre visível</sys:String>
+    <sys:String x:Key="Main.Resolution">Resolução</sys:String>
+    <sys:String x:Key="Main.Fps">FPS</sys:String>
+    <sys:String x:Key="Main.Port">Porta</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">Configurações</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">Instalar</sys:String>
+    <sys:String x:Key="Main.Stop">Parar</sys:String>
+
+    <sys:String x:Key="Main.CropNone">Sem corte</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">Ocultar esta janela durante a reprodução</sys:String>
+    <sys:String x:Key="Main.CropCustom">Personalizado ({0})</sys:String>
+    <sys:String x:Key="Player.CropPreset">Predefinição</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">Digite um nome (ex.: hg-1) para salvar como predefinição, ou escolha uma existente</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">Salvo como predefinição "{0}"</sys:String>
+    <sys:String x:Key="Tray.Show">Mostrar configurações</sys:String>
+    <sys:String x:Key="Tray.Exit">Sair</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · apps de vídeo</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · espelhar Android</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">No iPhone / iPad abra a Central de Controle → Espelhar Tela e escolha "{0}"</sys:String>
+    <sys:String x:Key="Main.HowDlna">Em um app de vídeo / música toque no ícone de Transmitir ou TV e escolha "{0}"</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Pressione Win+K em um PC com Windows, ou use "Tela sem fio / Espelhamento de tela" no Android, e escolha este PC</sys:String>
+    <sys:String x:Key="Main.CropLand">Paisagem</sys:String>
+    <sys:String x:Key="Main.CropPort">Retrato</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">Receptor do sistema aberto</sys:String>
+
+    <sys:String x:Key="Main.Settings">Configurações</sys:String>
+    <sys:String x:Key="Main.Start">Iniciar</sys:String>
+    <sys:String x:Key="Main.Crop">Corte</sys:String>
+    <sys:String x:Key="Main.Receiver">Receptor</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">Ainda não há predefinições: digite um nome (ex.: hg-1) na caixa e clique em Concluir para salvar uma</sys:String>
+    <sys:String x:Key="Player.CropLock">Proporção da janela</sys:String>
+    <sys:String x:Key="Player.CropLockTip">O quadro mantém o formato da janela de reprodução (da tela em tela cheia), para que a imagem cortada a preencha sem barras pretas</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">Excluir</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">Predefinição "{0}" excluída</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">cima</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">baixo</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">esquerda</sys:String>
+    <sys:String x:Key="Main.EdgeRight">direita</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Running">Em execução</sys:String>
+    <sys:String x:Key="Status.Stopped">Parado</sys:String>
+    <sys:String x:Key="Status.Failed">Falhou</sys:String>
+    <sys:String x:Key="Status.Starting">Iniciando…</sys:String>
+    <sys:String x:Key="Status.Available">Pronto</sys:String>
+    <sys:String x:Key="Status.NotInstalled">Não instalado</sys:String>
+
+    <!-- Validação / mensagens -->
+    <sys:String x:Key="Err.Title">Configurações inválidas</sys:String>
+    <sys:String x:Key="Err.DeviceName">O nome do dispositivo não pode ficar vazio</sys:String>
+    <sys:String x:Key="Err.Size">Tamanho de janela inválido (mínimo 320 × 180)</sys:String>
+    <sys:String x:Key="Err.Resolution">A resolução deve ter o formato 1920x1080</sys:String>
+    <sys:String x:Key="Err.Fps">FPS deve estar entre 1 e 120</sys:String>
+    <sys:String x:Key="Err.Port">A porta deve estar entre 1024 e 65535</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">O CastScreen já está em execução.</sys:String>
+    <sys:String x:Key="App.ErrorTitle">Erro do CastScreen</sys:String>
+
+    <!-- Janela de registro -->
+    <sys:String x:Key="Log.Title">Registro</sys:String>
+    <sys:String x:Key="Log.OpenFolder">Abrir pasta do registro</sys:String>
+    <sys:String x:Key="Log.Clear">Limpar</sys:String>
+
+    <!-- Janela de reprodução -->
+    <sys:String x:Key="Player.Mute">Silenciar (M)</sys:String>
+    <sys:String x:Key="Player.Unmute">Ativar som (M)</sys:String>
+    <sys:String x:Key="Player.Volume">Volume (↑↓ / roda)</sys:String>
+    <sys:String x:Key="Player.Fullscreen">Tela cheia (F11)</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">Sair da tela cheia (Esc)</sys:String>
+    <sys:String x:Key="Player.Shortcuts">Atalhos</sys:String>
+    <sys:String x:Key="Player.Stop">Parar a transmissão e fechar</sys:String>
+    <sys:String x:Key="Player.Muted">Silenciado</sys:String>
+    <sys:String x:Key="Player.Unmuted">Som ativado</sys:String>
+    <sys:String x:Key="Player.VolumeHint">Volume {0}</sys:String>
+    <sys:String x:Key="Player.Failed">Falha na reprodução</sys:String>
+    <sys:String x:Key="Player.SC1.Key">Clique duplo / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">Tela cheia ⇄ janela</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">Sair da tela cheia</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">Silenciar / ativar som</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / roda do mouse</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">Volume</sys:String>
+    <sys:String x:Key="Player.SC5.Key">Arrastar a imagem</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">Mover a janela (modo janela)</sys:String>
+    <sys:String x:Key="Player.SC6.Key">Fechar a janela</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">Parar a transmissão</sys:String>
+
+    <sys:String x:Key="Player.Crop">Cortar imagem (C)</sys:String>
+    <sys:String x:Key="Player.CropHint">Arraste as bordas do quadro branco para escolher a área a manter; arraste por dentro para movê-lo</sys:String>
+    <sys:String x:Key="Player.CropReset">Redefinir</sys:String>
+    <sys:String x:Key="Player.CropCancel">Cancelar</sys:String>
+    <sys:String x:Key="Player.CropDone">Concluir</sys:String>
+    <sys:String x:Key="Player.CropSaved">Cortado (lembrado separadamente para paisagem / retrato)</sys:String>
+    <sys:String x:Key="Player.CropCleared">Corte removido</sys:String>
+    <sys:String x:Key="Player.NoVideo">Ainda não há imagem, não é possível cortar</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">Cortar imagem</sys:String>
+    <sys:String x:Key="Main.ResAuto">Igual à tela de reprodução ({0})</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720 (economiza banda)</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080 (recomendado)</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440 (2K)</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160 (4K)</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536 (iPad 4:3)</sys:String>
+    <sys:String x:Key="Main.ResCustom">Personalizado…</sys:String>
+
+    <!-- Ajuda -->
+    <sys:String x:Key="Help.Title">Ajuda do CastScreen</sys:String>
+    <sys:String x:Key="Help.Cast.Title">Como transmitir</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac: abra a Central de Controle → Espelhar Tela e escolha o nome deste PC.
+• Celulares Android e apps de vídeo / música com botão de transmissão DLNA: toque no ícone de Transmitir ou TV na página de reprodução e escolha o nome do dispositivo.
+• PCs com Windows (Win + K) ou "Tela sem fio" do Android (Miracast): primeiro escolha Miracast neste app (isso abre o app "Tela sem fio" do Windows) e depois escolha este PC no outro dispositivo.
+• O celular e este PC precisam estar na mesma rede local (mesmo Wi-Fi / roteador).</sys:String>
+    <sys:String x:Key="Help.Settings.Title">Configurações</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• Método de transmissão: escolha AirPlay, DLNA ou Miracast; um clique troca na hora e só o escolhido funciona. O botão ao lado do status para / inicia.
+• Nome do dispositivo: o nome mostrado no celular.
+• Receber ao iniciar: aguardar transmissões assim que o app abre.
+• Exibição: mostrar a transmissão em janela ou em tela cheia, e em qual tela ("Igual a esta janela" = a tela desta janela de configurações). Pode ser trocado a qualquer momento durante a reprodução.
+• Tamanho / Sempre visível: tamanho inicial no modo janela e se ela fica acima das outras janelas.
+• Resolução: o "tamanho da TV" informado ao iPhone / iPad. O dispositivo envia uma imagem dentro desse tamanho no formato da própria tela (iPads são 4:3, então uma tela 16:9 mostra barras pretas). "Igual à tela de reprodução" é o mais simples; valores maiores são mais nítidos, mas usam mais banda.
+• FPS: 60 é mais suave; escolha 30 em redes fracas.
+• Porta (DLNA): normalmente não altere; se estiver ocupada, uma porta livre é escolhida automaticamente.
+• Ocultar esta janela durante a reprodução: a janela de configurações some quando uma transmissão começa e volta quando a reprodução termina (assim as configurações nunca divergem da imagem em reprodução).
+• Corte: escolha "Sem corte" ou uma predefinição para paisagem e retrato do método atual; aplica-se na hora.
+• Predefinições de corte: digite um nome (ex.: hg-1) ao cortar na janela de reprodução para salvar; elas são excluídas no mesmo lugar.
+• Proporção da janela: ao cortar (ativado por padrão) o quadro mantém o formato da janela de reprodução (da tela em tela cheia), para que a imagem cortada a preencha sem barras pretas.
+• Texto grande: "Aa Texto grande" no canto superior direito amplia todos os textos e botões (inclusive os controles de reprodução) para facilitar a leitura; clique de novo para voltar.
+• As configurações valem na hora (caixas de texto ao sair delas ou ao pressionar Enter). Mudar o nome, a resolução, o FPS ou a porta reinicia a recepção (uma transmissão em andamento é desconectada); as demais configurações são aplicadas direto na janela de reprodução aberta.</sys:String>
+    <sys:String x:Key="Help.Player.Title">Janela de reprodução</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">Mova o mouse para mostrar a barra de controles (some após 3 segundos):
+• 🔊 Silenciar / ativar som, com um controle de volume ao lado
+• ⛶ Tela cheia / sair da tela cheia
+• ⌨ Mostrar atalhos
+• ✕ Parar a transmissão e fechar
+• ✂ Cortar (tecla C): arraste o quadro branco para escolher a área a manter, por exemplo para esconder a barra inferior de um app; digite um nome em "Predefinição" para salvar, ou escolha uma existente. Salvo separadamente para paisagem e retrato e aplicado automaticamente na próxima vez.
+
+Atalhos: clique duplo, F11 ou F alterna a tela cheia; Esc sai da tela cheia; M silencia; C corta; ↑ ↓ ou a roda do mouse mudam o volume; arraste a imagem para mover a janela.</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">Dispositivo não encontrado?</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• Na primeira execução o Firewall do Windows pede permissão: marque "Redes privadas" e permita. Se você cancelou, ative o CastScreen em "Segurança do Windows → Firewall → Permitir um aplicativo pelo firewall".
+• Verifique se o celular e o PC estão na mesma rede. A "rede de convidados" ou o "isolamento de AP" de alguns roteadores impedem a descoberta.
+• O status deve mostrar "Em execução". Se não, clique em "Iniciar" ao lado e veja o registro.
+• Ainda não funciona: clique em "Parar" e depois em "Iniciar", ou reinicie o app.</sys:String>
+</ResourceDictionary>

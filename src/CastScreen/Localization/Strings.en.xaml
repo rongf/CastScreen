@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Main window -->
+    <sys:String x:Key="Main.Subtitle">This PC: {0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">No network</sys:String>
+    <sys:String x:Key="Main.LargeText">Large text</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">Large text mode: enlarge all text and buttons; click again to restore</sys:String>
+    <sys:String x:Key="Main.Help">Help</sys:String>
+    <sys:String x:Key="Main.Log">Log</sys:String>
+    <sys:String x:Key="Main.DeviceName">Device name</sys:String>
+    <sys:String x:Key="Main.AutoStart">Start receiving on launch</sys:String>
+    <sys:String x:Key="Main.Mode">Display</sys:String>
+    <sys:String x:Key="Main.Window">Window</sys:String>
+    <sys:String x:Key="Main.Fullscreen">Fullscreen</sys:String>
+    <sys:String x:Key="Main.Screen">Screen</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">Same as this window</sys:String>
+    <sys:String x:Key="Main.ScreenItem">Screen {0}{1} ({2}×{3})</sys:String>
+    <sys:String x:Key="Main.Primary"> · primary</sys:String>
+    <sys:String x:Key="Main.Size">Size</sys:String>
+    <sys:String x:Key="Main.Topmost">Always on top</sys:String>
+    <sys:String x:Key="Main.Resolution">Resolution</sys:String>
+    <sys:String x:Key="Main.Fps">FPS</sys:String>
+    <sys:String x:Key="Main.Port">Port</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">Settings</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">Install</sys:String>
+    <sys:String x:Key="Main.Stop">Stop</sys:String>
+
+    <sys:String x:Key="Main.CropNone">None</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">Hide this window while playing</sys:String>
+    <sys:String x:Key="Main.CropCustom">Custom ({0})</sys:String>
+    <sys:String x:Key="Player.CropPreset">Preset</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">Type a name (e.g. hg-1) to save as a preset, or pick an existing one</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">Saved as preset "{0}"</sys:String>
+    <sys:String x:Key="Tray.Show">Show settings</sys:String>
+    <sys:String x:Key="Tray.Exit">Exit</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · video apps</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · Android mirroring</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">On the iPhone / iPad open Control Center → Screen Mirroring and pick "{0}"</sys:String>
+    <sys:String x:Key="Main.HowDlna">In a video / music app tap the Cast or TV icon and pick "{0}"</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Press Win+K on a Windows PC, or use "Wireless display / Screen mirroring" on Android, and pick this PC</sys:String>
+    <sys:String x:Key="Main.CropLand">Landscape</sys:String>
+    <sys:String x:Key="Main.CropPort">Portrait</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">System receiver opened</sys:String>
+
+    <sys:String x:Key="Main.Settings">Settings</sys:String>
+    <sys:String x:Key="Main.Start">Start</sys:String>
+    <sys:String x:Key="Main.Crop">Crop</sys:String>
+    <sys:String x:Key="Main.Receiver">Receiver</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">No presets yet: type a name (e.g. hg-1) in the box and click Done to save one</sys:String>
+    <sys:String x:Key="Player.CropLock">Lock to window ratio</sys:String>
+    <sys:String x:Key="Player.CropLockTip">Keep the box the same shape as the player window (the screen when fullscreen), so the cropped picture fills it with no black bars</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">Delete preset</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">Deleted preset "{0}"</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">top</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">bottom</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">left</sys:String>
+    <sys:String x:Key="Main.EdgeRight">right</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Running">Running</sys:String>
+    <sys:String x:Key="Status.Stopped">Off</sys:String>
+    <sys:String x:Key="Status.Failed">Failed</sys:String>
+    <sys:String x:Key="Status.Starting">Starting…</sys:String>
+    <sys:String x:Key="Status.Available">Ready</sys:String>
+    <sys:String x:Key="Status.NotInstalled">Not installed</sys:String>
+
+    <!-- Validation / messages -->
+    <sys:String x:Key="Err.Title">Invalid settings</sys:String>
+    <sys:String x:Key="Err.DeviceName">Device name cannot be empty</sys:String>
+    <sys:String x:Key="Err.Size">Invalid window size (minimum 320 × 180)</sys:String>
+    <sys:String x:Key="Err.Resolution">Resolution must look like 1920x1080</sys:String>
+    <sys:String x:Key="Err.Fps">FPS must be 1–120</sys:String>
+    <sys:String x:Key="Err.Port">Port must be 1024–65535</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen is already running.</sys:String>
+    <sys:String x:Key="App.ErrorTitle">CastScreen error</sys:String>
+
+    <!-- Log window -->
+    <sys:String x:Key="Log.Title">Log</sys:String>
+    <sys:String x:Key="Log.OpenFolder">Open log folder</sys:String>
+    <sys:String x:Key="Log.Clear">Clear</sys:String>
+
+    <!-- Player window -->
+    <sys:String x:Key="Player.Mute">Mute (M)</sys:String>
+    <sys:String x:Key="Player.Unmute">Unmute (M)</sys:String>
+    <sys:String x:Key="Player.Volume">Volume (↑↓ / wheel)</sys:String>
+    <sys:String x:Key="Player.Fullscreen">Fullscreen (F11)</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">Exit fullscreen (Esc)</sys:String>
+    <sys:String x:Key="Player.Shortcuts">Shortcuts</sys:String>
+    <sys:String x:Key="Player.Stop">Stop casting and close</sys:String>
+    <sys:String x:Key="Player.Muted">Muted</sys:String>
+    <sys:String x:Key="Player.Unmuted">Unmuted</sys:String>
+    <sys:String x:Key="Player.VolumeHint">Volume {0}</sys:String>
+    <sys:String x:Key="Player.Failed">Playback failed</sys:String>
+    <sys:String x:Key="Player.SC1.Key">Double-click / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">Fullscreen ⇄ window</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">Exit fullscreen</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">Mute / unmute</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / mouse wheel</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">Volume</sys:String>
+    <sys:String x:Key="Player.SC5.Key">Drag the picture</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">Move window (window mode)</sys:String>
+    <sys:String x:Key="Player.SC6.Key">Close window</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">Stop casting</sys:String>
+
+    <sys:String x:Key="Player.Crop">Crop picture (C)</sys:String>
+    <sys:String x:Key="Player.CropHint">Drag the edges of the white frame to choose the area to keep; drag inside to move it</sys:String>
+    <sys:String x:Key="Player.CropReset">Reset</sys:String>
+    <sys:String x:Key="Player.CropCancel">Cancel</sys:String>
+    <sys:String x:Key="Player.CropDone">Done</sys:String>
+    <sys:String x:Key="Player.CropSaved">Cropped (remembered separately for landscape / portrait)</sys:String>
+    <sys:String x:Key="Player.CropCleared">Crop removed</sys:String>
+    <sys:String x:Key="Player.NoVideo">No picture yet, cannot crop</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">Crop picture</sys:String>
+    <sys:String x:Key="Main.ResAuto">Match player screen ({0})</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720 (saves bandwidth)</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080 (recommended)</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440 (2K)</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160 (4K)</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536 (iPad 4:3)</sys:String>
+    <sys:String x:Key="Main.ResCustom">Custom…</sys:String>
+
+    <!-- Help -->
+    <sys:String x:Key="Help.Title">CastScreen Help</sys:String>
+    <sys:String x:Key="Help.Cast.Title">How to cast</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac: open Control Center → Screen Mirroring and pick this PC's device name.
+• Android phones and video / music apps with a DLNA cast button (Bilibili, Youku, Tencent Video, iQIYI, NetEase Music…): tap the "Cast" or "TV" icon on the playback page and pick the device name.
+• Windows PCs (Win + K) or Android "Wireless display" (Miracast): select Miracast in this app first (it opens Windows Wireless Display), then pick this PC on the other device.
+• The phone and this PC must be on the same local network (same Wi-Fi / router).</sys:String>
+    <sys:String x:Key="Help.Settings.Title">Settings</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• Casting method: pick one of AirPlay / DLNA / Miracast; clicking switches immediately and only that one runs. The button next to the status stops / starts it.
+• Device name: the name shown on your phone.
+• Start receiving on launch: wait for casts as soon as the app opens.
+• Display: show the cast in a window or fullscreen, and on which screen ("Same as this window" uses the screen this settings window is on). You can switch at any time while playing.
+• Size / Always on top: the initial window size in window mode, and whether it stays above other windows.
+• Resolution: the "TV size" reported to the iPhone / iPad. The device sends a picture within it using its own screen shape (iPads are 4:3, so a 16:9 screen shows black bars). "Match player screen" is easiest; higher values are sharper but use more bandwidth.
+• FPS: 60 is smoother; choose 30 on a weak network.
+• Port (DLNA): normally leave it; a free port is chosen automatically if it is busy.
+• Hide this window while playing: the settings window hides when a cast starts and comes back after playback ends (so the settings never disagree with the picture being played).
+• Crop: choose "None" or a preset for landscape and portrait of the current method; it applies immediately.
+• Crop presets: type a name (e.g. hg-1) while cropping in the player to save one; presets are deleted in the same place.
+• Lock to window ratio: while cropping (on by default) the box keeps the shape of the player window (the screen when fullscreen), so the cropped picture fills it with no black bars.
+• Large text: "Aa Large text" at the top right enlarges all text and buttons (including the player controls) for easier reading; click again to restore.
+• Settings apply immediately (text boxes when you leave them or press Enter). Changing the device name, resolution, FPS or port restarts the receiver (an ongoing cast is disconnected); other settings apply to the open player directly.</sys:String>
+    <sys:String x:Key="Help.Player.Title">Player window</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">Move the mouse to show the control bar (it hides after 3 seconds):
+• 🔊 Mute / unmute, with a volume slider next to it
+• ⛶ Fullscreen / exit fullscreen
+• ⌨ Show shortcuts
+• ✕ Stop casting and close
+• ✂ Crop (press C): drag the white frame to choose the area to keep, e.g. to hide an app's bottom toolbar; type a name under "Preset" to save it, or pick an existing preset. Saved separately for landscape and portrait and applied automatically next time.
+
+Shortcuts: double-click, F11 or F toggles fullscreen; Esc exits fullscreen; M mutes; C crops; ↑ ↓ or the mouse wheel changes volume; drag the picture to move the window.</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">Device not found?</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• On first launch Windows Firewall asks for permission: tick "Private networks" and allow. If you cancelled, enable CastScreen in "Windows Security → Firewall → Allow an app through firewall".
+• Make sure the phone and PC are on the same network. "Guest network" or "AP isolation" on some routers blocks discovery.
+• The status should show "Running". If not, click "Start" next to it and check the Log.
+• Still not working: click "Stop" then "Start", or restart the app.</sys:String>
+</ResourceDictionary>

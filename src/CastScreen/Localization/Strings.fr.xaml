@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Fenêtre principale -->
+    <sys:String x:Key="Main.Subtitle">Ce PC : {0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">Aucun réseau</sys:String>
+    <sys:String x:Key="Main.LargeText">Grand texte</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">Mode grand texte : agrandit tous les textes et boutons ; cliquez à nouveau pour revenir</sys:String>
+    <sys:String x:Key="Main.Help">Aide</sys:String>
+    <sys:String x:Key="Main.Log">Journal</sys:String>
+    <sys:String x:Key="Main.DeviceName">Nom</sys:String>
+    <sys:String x:Key="Main.AutoStart">Recevoir au démarrage</sys:String>
+    <sys:String x:Key="Main.Mode">Affichage</sys:String>
+    <sys:String x:Key="Main.Window">Fenêtre</sys:String>
+    <sys:String x:Key="Main.Fullscreen">Plein écran</sys:String>
+    <sys:String x:Key="Main.Screen">Écran</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">Comme cette fenêtre</sys:String>
+    <sys:String x:Key="Main.ScreenItem">Écran {0}{1} ({2}×{3})</sys:String>
+    <sys:String x:Key="Main.Primary"> · principal</sys:String>
+    <sys:String x:Key="Main.Size">Taille</sys:String>
+    <sys:String x:Key="Main.Topmost">Toujours au premier plan</sys:String>
+    <sys:String x:Key="Main.Resolution">Résolution</sys:String>
+    <sys:String x:Key="Main.Fps">IPS</sys:String>
+    <sys:String x:Key="Main.Port">Port</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">Paramètres</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">Installer</sys:String>
+    <sys:String x:Key="Main.Stop">Arrêter</sys:String>
+
+    <sys:String x:Key="Main.CropNone">Aucun</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">Masquer cette fenêtre pendant la lecture</sys:String>
+    <sys:String x:Key="Main.CropCustom">Personnalisé ({0})</sys:String>
+    <sys:String x:Key="Player.CropPreset">Préréglage</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">Saisissez un nom (ex. hg-1) pour l’enregistrer comme préréglage, ou choisissez-en un existant</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">Enregistré comme préréglage « {0} »</sys:String>
+    <sys:String x:Key="Tray.Show">Afficher les paramètres</sys:String>
+    <sys:String x:Key="Tray.Exit">Quitter</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · applis vidéo</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · recopie Android</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">Sur l’iPhone / iPad, ouvrez Centre de contrôle → Recopie de l’écran et choisissez « {0} »</sys:String>
+    <sys:String x:Key="Main.HowDlna">Dans une appli vidéo / musique, touchez l’icône Caster ou TV et choisissez « {0} »</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Appuyez sur Win+K sur un PC Windows, ou utilisez « Affichage sans fil / Recopie d’écran » sur Android, puis choisissez ce PC</sys:String>
+    <sys:String x:Key="Main.CropLand">Paysage</sys:String>
+    <sys:String x:Key="Main.CropPort">Portrait</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">Récepteur système ouvert</sys:String>
+
+    <sys:String x:Key="Main.Settings">Paramètres</sys:String>
+    <sys:String x:Key="Main.Start">Démarrer</sys:String>
+    <sys:String x:Key="Main.Crop">Recadrage</sys:String>
+    <sys:String x:Key="Main.Receiver">Récepteur</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">Aucun préréglage : saisissez un nom (ex. hg-1) dans la zone et cliquez sur Terminé pour en enregistrer un</sys:String>
+    <sys:String x:Key="Player.CropLock">Format de la fenêtre</sys:String>
+    <sys:String x:Key="Player.CropLockTip">Le cadre garde la forme de la fenêtre de lecture (de l’écran en plein écran), pour que l’image recadrée la remplisse sans bandes noires</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">Supprimer</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">Préréglage « {0} » supprimé</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">haut</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">bas</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">gauche</sys:String>
+    <sys:String x:Key="Main.EdgeRight">droite</sys:String>
+
+    <!-- État -->
+    <sys:String x:Key="Status.Running">En cours</sys:String>
+    <sys:String x:Key="Status.Stopped">Arrêté</sys:String>
+    <sys:String x:Key="Status.Failed">Échec</sys:String>
+    <sys:String x:Key="Status.Starting">Démarrage…</sys:String>
+    <sys:String x:Key="Status.Available">Prêt</sys:String>
+    <sys:String x:Key="Status.NotInstalled">Non installé</sys:String>
+
+    <!-- Validation / messages -->
+    <sys:String x:Key="Err.Title">Paramètres non valides</sys:String>
+    <sys:String x:Key="Err.DeviceName">Le nom de l’appareil ne peut pas être vide</sys:String>
+    <sys:String x:Key="Err.Size">Taille de fenêtre non valide (minimum 320 × 180)</sys:String>
+    <sys:String x:Key="Err.Resolution">La résolution doit être de la forme 1920x1080</sys:String>
+    <sys:String x:Key="Err.Fps">Les IPS doivent être entre 1 et 120</sys:String>
+    <sys:String x:Key="Err.Port">Le port doit être entre 1024 et 65535</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen est déjà en cours d’exécution.</sys:String>
+    <sys:String x:Key="App.ErrorTitle">Erreur CastScreen</sys:String>
+
+    <!-- Fenêtre du journal -->
+    <sys:String x:Key="Log.Title">Journal</sys:String>
+    <sys:String x:Key="Log.OpenFolder">Ouvrir le dossier du journal</sys:String>
+    <sys:String x:Key="Log.Clear">Effacer</sys:String>
+
+    <!-- Fenêtre de lecture -->
+    <sys:String x:Key="Player.Mute">Couper le son (M)</sys:String>
+    <sys:String x:Key="Player.Unmute">Rétablir le son (M)</sys:String>
+    <sys:String x:Key="Player.Volume">Volume (↑↓ / molette)</sys:String>
+    <sys:String x:Key="Player.Fullscreen">Plein écran (F11)</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">Quitter le plein écran (Échap)</sys:String>
+    <sys:String x:Key="Player.Shortcuts">Raccourcis</sys:String>
+    <sys:String x:Key="Player.Stop">Arrêter la diffusion et fermer</sys:String>
+    <sys:String x:Key="Player.Muted">Son coupé</sys:String>
+    <sys:String x:Key="Player.Unmuted">Son rétabli</sys:String>
+    <sys:String x:Key="Player.VolumeHint">Volume {0}</sys:String>
+    <sys:String x:Key="Player.Failed">Échec de la lecture</sys:String>
+    <sys:String x:Key="Player.SC1.Key">Double-clic / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">Plein écran ⇄ fenêtre</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Échap</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">Quitter le plein écran</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">Couper / rétablir le son</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / molette</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">Volume</sys:String>
+    <sys:String x:Key="Player.SC5.Key">Faire glisser l’image</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">Déplacer la fenêtre (mode fenêtre)</sys:String>
+    <sys:String x:Key="Player.SC6.Key">Fermer la fenêtre</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">Arrêter la diffusion</sys:String>
+
+    <sys:String x:Key="Player.Crop">Recadrer l’image (C)</sys:String>
+    <sys:String x:Key="Player.CropHint">Faites glisser les bords du cadre blanc pour choisir la zone à garder ; faites glisser l’intérieur pour le déplacer</sys:String>
+    <sys:String x:Key="Player.CropReset">Réinitialiser</sys:String>
+    <sys:String x:Key="Player.CropCancel">Annuler</sys:String>
+    <sys:String x:Key="Player.CropDone">Terminé</sys:String>
+    <sys:String x:Key="Player.CropSaved">Recadré (mémorisé séparément pour paysage / portrait)</sys:String>
+    <sys:String x:Key="Player.CropCleared">Recadrage supprimé</sys:String>
+    <sys:String x:Key="Player.NoVideo">Pas encore d’image, recadrage impossible</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">Recadrer l’image</sys:String>
+    <sys:String x:Key="Main.ResAuto">Comme l’écran de lecture ({0})</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720 (économise la bande passante)</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080 (recommandé)</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440 (2K)</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160 (4K)</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536 (iPad 4:3)</sys:String>
+    <sys:String x:Key="Main.ResCustom">Personnalisé…</sys:String>
+
+    <!-- Aide -->
+    <sys:String x:Key="Help.Title">Aide de CastScreen</sys:String>
+    <sys:String x:Key="Help.Cast.Title">Comment diffuser</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac : ouvrez Centre de contrôle → Recopie de l’écran et choisissez le nom de ce PC.
+• Téléphones Android et applis vidéo / musique avec un bouton de diffusion DLNA : touchez l’icône Caster ou TV sur la page de lecture et choisissez le nom de l’appareil.
+• PC Windows (Win + K) ou « Affichage sans fil » d’Android (Miracast) : choisissez d’abord Miracast dans cette appli (cela ouvre l’appli Windows « Affichage sans fil »), puis choisissez ce PC sur l’autre appareil.
+• Le téléphone et ce PC doivent être sur le même réseau local (même Wi-Fi / routeur).</sys:String>
+    <sys:String x:Key="Help.Settings.Title">Paramètres</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• Méthode de diffusion : choisissez AirPlay, DLNA ou Miracast ; un clic bascule immédiatement et seule celle-ci fonctionne. Le bouton à côté de l’état l’arrête / la démarre.
+• Nom de l’appareil : le nom affiché sur votre téléphone.
+• Recevoir au démarrage : attendre les diffusions dès l’ouverture de l’appli.
+• Affichage : afficher la diffusion en fenêtre ou en plein écran, et sur quel écran (« Comme cette fenêtre » = l’écran de cette fenêtre de paramètres). Modifiable à tout moment pendant la lecture.
+• Taille / Toujours au premier plan : taille initiale en mode fenêtre, et si elle reste au-dessus des autres fenêtres.
+• Résolution : la « taille de TV » annoncée à l’iPhone / iPad. L’appareil envoie une image dans cette taille selon la forme de son propre écran (les iPad sont en 4:3, un écran 16:9 affiche donc des bandes noires). « Comme l’écran de lecture » est le plus simple ; plus c’est élevé, plus c’est net, mais plus cela consomme de bande passante.
+• IPS : 60 est plus fluide ; choisissez 30 sur un réseau faible.
+• Port (DLNA) : ne le changez pas en général ; s’il est occupé, un port libre est choisi automatiquement.
+• Masquer cette fenêtre pendant la lecture : la fenêtre des paramètres se masque au début d’une diffusion et revient à la fin de la lecture (pour que les paramètres ne diffèrent jamais de l’image en cours).
+• Recadrage : choisissez « Aucun » ou un préréglage pour le paysage et le portrait de la méthode actuelle ; effet immédiat.
+• Préréglages de recadrage : saisissez un nom (ex. hg-1) pendant le recadrage dans la fenêtre de lecture pour en enregistrer un ; on les supprime au même endroit.
+• Format de la fenêtre : pendant le recadrage (activé par défaut), le cadre garde la forme de la fenêtre de lecture (de l’écran en plein écran), pour que l’image recadrée la remplisse sans bandes noires.
+• Grand texte : « Aa Grand texte » en haut à droite agrandit tous les textes et boutons (y compris les commandes de lecture) pour une lecture plus facile ; cliquez à nouveau pour revenir.
+• Les paramètres s’appliquent immédiatement (zones de texte quand vous les quittez ou appuyez sur Entrée). Changer le nom, la résolution, les IPS ou le port redémarre la réception (une diffusion en cours est interrompue) ; les autres paramètres s’appliquent directement à la fenêtre de lecture ouverte.</sys:String>
+    <sys:String x:Key="Help.Player.Title">Fenêtre de lecture</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">Bougez la souris pour afficher la barre de commandes (elle se masque après 3 secondes) :
+• 🔊 Couper / rétablir le son, avec un curseur de volume à côté
+• ⛶ Plein écran / quitter le plein écran
+• ⌨ Afficher les raccourcis
+• ✕ Arrêter la diffusion et fermer
+• ✂ Recadrer (touche C) : faites glisser le cadre blanc pour choisir la zone à garder, par exemple pour masquer la barre d’outils du bas d’une appli ; saisissez un nom sous « Préréglage » pour l’enregistrer, ou choisissez un préréglage existant. Enregistré séparément pour paysage et portrait, appliqué automatiquement la fois suivante.
+
+Raccourcis : double-clic, F11 ou F bascule le plein écran ; Échap quitte le plein écran ; M coupe le son ; C recadre ; ↑ ↓ ou la molette règle le volume ; faites glisser l’image pour déplacer la fenêtre.</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">Appareil introuvable ?</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• Au premier lancement, le pare-feu Windows demande une autorisation : cochez « Réseaux privés » et autorisez. Si vous avez annulé, activez CastScreen dans « Sécurité Windows → Pare-feu → Autoriser une application via le pare-feu ».
+• Vérifiez que le téléphone et le PC sont sur le même réseau. Le « réseau invité » ou « l’isolation AP » de certains routeurs empêche la détection.
+• L’état doit indiquer « En cours ». Sinon, cliquez sur « Démarrer » à côté et consultez le journal.
+• Toujours rien : cliquez sur « Arrêter » puis « Démarrer », ou redémarrez l’appli.</sys:String>
+</ResourceDictionary>

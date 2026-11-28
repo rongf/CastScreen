@@ -1,0 +1,7 @@
+# Normalize line endings for text files
+* text=auto
+
+# Never convert binary files
+*.bin binary
+*.ico binary
+*.png binary

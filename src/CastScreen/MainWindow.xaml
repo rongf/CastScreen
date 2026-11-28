@@ -1,0 +1,217 @@
+<Window x:Class="CastScreen.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="CastScreen" Width="640" Height="640" MinWidth="560" MinHeight="420"
+        WindowStartupLocation="CenterScreen" Background="#F4F5F7" Icon="/Assets/app.ico"
+        FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13">
+    <Window.Resources>
+        <!-- 投屏方式选择块：选中时蓝色边框 + 浅蓝底 -->
+        <Style x:Key="ProtocolTile" TargetType="RadioButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" Background="White" BorderBrush="{StaticResource CardBorder}" BorderThickness="1.5"
+                                CornerRadius="8" Padding="12,10">
+                            <ContentPresenter />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#93C5FD" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TileTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{StaticResource TextMain}" />
+        </Style>
+        <!-- 设置项：左边标签固定宽度，右边内容 -->
+        <Style x:Key="Label" TargetType="TextBlock" BasedOn="{StaticResource FieldLabel}">
+            <Setter Property="Width" Value="96" />
+        </Style>
+        <!-- 大字开关：“Aa 大字”，打开时蓝底 -->
+        <Style x:Key="LargeTextToggle" TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Bd" Background="White" BorderBrush="{StaticResource CardBorder}" BorderThickness="1" CornerRadius="6" Padding="10,4">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="Icon" Text="Aa" FontWeight="Bold" FontSize="15" Foreground="{StaticResource TextMain}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="Txt" Text="{DynamicResource Main.LargeText}" Margin="6,0,0,0" Foreground="{StaticResource TextMain}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#93C5FD" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="{StaticResource Accent}" />
+                                <Setter TargetName="Icon" Property="Foreground" Value="White" />
+                                <Setter TargetName="Txt" Property="Foreground" Value="White" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SettingRow" TargetType="DockPanel">
+            <Setter Property="Margin" Value="0,0,0,10" />
+            <Setter Property="LastChildFill" Value="True" />
+        </Style>
+    </Window.Resources>
+
+    <DockPanel>
+        <!-- 顶部：图标、名称、IP、语言 / 帮助 / 日志 -->
+        <Border DockPanel.Dock="Top" Background="White" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,0,0,1" Padding="18,12">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <ToggleButton x:Name="LargeTextButton" Style="{StaticResource LargeTextToggle}" Checked="OnLargeTextClick" Unchecked="OnLargeTextClick"
+                                  ToolTip="{DynamicResource Main.LargeTextTip}" Margin="0,0,14,0" />
+                    <TextBlock Text="&#xE774;" FontFamily="Segoe Fluent Icons, Segoe MDL2 Assets" Foreground="#6B7280"
+                               VerticalAlignment="Center" Margin="0,0,6,0" />
+                    <ComboBox x:Name="LanguageBox" Width="112" SelectionChanged="OnLanguageChanged" DisplayMemberPath="Name" />
+                    <Button x:Name="HelpButton" Style="{StaticResource IconButton}" Click="OnHelp" Margin="8,0,0,0" ToolTip="{DynamicResource Main.Help}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE897;" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Main.Help}" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                    <Button x:Name="LogButton" Style="{StaticResource IconButton}" Click="OnShowLog" ToolTip="{DynamicResource Main.Log}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE9F9;" VerticalAlignment="Center" />
+                            <TextBlock Text="{DynamicResource Main.Log}" FontFamily="Microsoft YaHei UI, Segoe UI" FontSize="13" Margin="6,0,0,0" />
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+                <TextBlock x:Name="AddressText" Style="{StaticResource Sub}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+            </DockPanel>
+        </Border>
+
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="16,12,16,4">
+                <!-- ① 投屏方式 + 状态（只运行选中的一种） -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <UniformGrid Rows="1" Margin="0,0,-8,0">
+                            <RadioButton x:Name="AirPlayRadio" GroupName="proto" Style="{StaticResource ProtocolTile}" Checked="OnProtocolChecked">
+                                <StackPanel>
+                                    <TextBlock Text="AirPlay" Style="{StaticResource TileTitle}" />
+                                    <TextBlock Text="{DynamicResource Main.ProtoAirPlay}" Style="{StaticResource Sub}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="DlnaRadio" GroupName="proto" Style="{StaticResource ProtocolTile}" Checked="OnProtocolChecked">
+                                <StackPanel>
+                                    <TextBlock Text="DLNA" Style="{StaticResource TileTitle}" />
+                                    <TextBlock Text="{DynamicResource Main.ProtoDlna}" Style="{StaticResource Sub}" />
+                                </StackPanel>
+                            </RadioButton>
+                            <RadioButton x:Name="MiracastRadio" GroupName="proto" Style="{StaticResource ProtocolTile}" Checked="OnProtocolChecked">
+                                <StackPanel>
+                                    <TextBlock Text="Miracast" Style="{StaticResource TileTitle}" />
+                                    <TextBlock Text="{DynamicResource Main.ProtoMiracast}" Style="{StaticResource Sub}" />
+                                </StackPanel>
+                            </RadioButton>
+                        </UniformGrid>
+
+                        <!-- 状态：● 运行中 ……  [停止 / 启动] -->
+                        <DockPanel Margin="2,12,0,0">
+                            <Button x:Name="RunButton" DockPanel.Dock="Right" Click="OnRunToggle" MinWidth="64" VerticalAlignment="Top" />
+                            <Ellipse x:Name="StatusDot" Style="{StaticResource Dot}" VerticalAlignment="Top" Margin="0,6,8,0" />
+                            <StackPanel>
+                                <TextBlock x:Name="StatusText" FontWeight="SemiBold" />
+                                <TextBlock x:Name="HowToText" Style="{StaticResource Sub}" Margin="0,2,10,0" />
+                            </StackPanel>
+                        </DockPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- ② 设置：固定顺序，按协议显示 / 隐藏行；修改后自动生效 -->
+                <Border Style="{StaticResource Card}">
+                    <StackPanel>
+                        <TextBlock Text="{DynamicResource Main.Settings}" Style="{StaticResource CardTitle}" Margin="0,0,0,10" />
+
+                        <DockPanel x:Name="DeviceNameRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.DeviceName}" Style="{StaticResource Label}" />
+                            <TextBox x:Name="DeviceNameBox" MaxLength="40" TextChanged="OnDeviceNameChanged" />
+                        </DockPanel>
+
+                        <DockPanel x:Name="ResolutionRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Resolution}" Style="{StaticResource Label}" />
+                            <ComboBox x:Name="FpsBox" DockPanel.Dock="Right" Width="64" IsEditable="True" Margin="8,0,0,0">
+                                <ComboBoxItem Content="30" />
+                                <ComboBoxItem Content="60" />
+                            </ComboBox>
+                            <TextBlock DockPanel.Dock="Right" Text="{DynamicResource Main.Fps}" VerticalAlignment="Center" Margin="12,0,0,0" Foreground="#374151" />
+                            <ComboBox x:Name="ResolutionBox" DisplayMemberPath="Name" />
+                        </DockPanel>
+                        <StackPanel x:Name="CustomResPanel" Orientation="Horizontal" Margin="96,-4,0,10">
+                            <TextBox x:Name="ResWidthBox" Width="64" />
+                            <TextBlock Text=" × " VerticalAlignment="Center" />
+                            <TextBox x:Name="ResHeightBox" Width="64" />
+                        </StackPanel>
+
+                        <DockPanel x:Name="PortRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Port}" Style="{StaticResource Label}" />
+                            <TextBox x:Name="DlnaPortBox" Width="80" HorizontalAlignment="Left" />
+                        </DockPanel>
+
+                        <DockPanel x:Name="DisplayRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Mode}" Style="{StaticResource Label}" />
+                            <RadioButton x:Name="WindowModeRadio" Content="{DynamicResource Main.Window}" GroupName="mode" />
+                            <RadioButton x:Name="FullscreenModeRadio" Content="{DynamicResource Main.Fullscreen}" GroupName="mode" />
+                            <ComboBox x:Name="ScreenBox" DisplayMemberPath="Name" DropDownOpened="OnScreenDropDown" Margin="8,0,0,0" />
+                        </DockPanel>
+
+                        <DockPanel x:Name="SizeRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Size}" Style="{StaticResource Label}" />
+                            <TextBox x:Name="WidthBox" Width="64" />
+                            <TextBlock Text=" × " VerticalAlignment="Center" />
+                            <TextBox x:Name="HeightBox" Width="64" />
+                            <CheckBox x:Name="TopmostBox" Content="{DynamicResource Main.Topmost}" Margin="18,0,0,0" />
+                        </DockPanel>
+
+                        <DockPanel x:Name="CropRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Crop}" Style="{StaticResource Label}" />
+                            <UniformGrid Rows="1">
+                                <DockPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{DynamicResource Main.CropLand}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#6B7280" />
+                                    <ComboBox x:Name="CropLandBox" DisplayMemberPath="Name" Tag="landscape" />
+                                </DockPanel>
+                                <DockPanel>
+                                    <TextBlock Text="{DynamicResource Main.CropPort}" VerticalAlignment="Center" Margin="0,0,6,0" Foreground="#6B7280" />
+                                    <ComboBox x:Name="CropPortBox" DisplayMemberPath="Name" Tag="portrait" />
+                                </DockPanel>
+                            </UniformGrid>
+                        </DockPanel>
+
+                        <DockPanel x:Name="MiracastRow" Style="{StaticResource SettingRow}">
+                            <TextBlock Text="{DynamicResource Main.Receiver}" Style="{StaticResource Label}" />
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="{DynamicResource Main.MiracastSettings}" Click="OnMiracastSettings" Margin="0,0,8,0" />
+                                <Button x:Name="MiracastInstallButton" Content="{DynamicResource Main.MiracastInstall}" Click="OnMiracastInstall" />
+                            </StackPanel>
+                        </DockPanel>
+
+                        <Rectangle Height="1" Fill="{StaticResource CardBorder}" Margin="0,2,0,10" />
+                        <WrapPanel>
+                            <CheckBox x:Name="AutoStartBox" Content="{DynamicResource Main.AutoStart}" Margin="0,0,24,4" />
+                            <CheckBox x:Name="HideBox" Content="{DynamicResource Main.HideWhilePlaying}" Margin="0,0,0,4" />
+                        </WrapPanel>
+                        <TextBlock x:Name="ErrorText" Foreground="#DC2626" TextWrapping="Wrap" Margin="0,6,0,0" Visibility="Collapsed" />
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

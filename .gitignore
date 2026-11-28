@@ -1,0 +1,11 @@
+bin/
+obj/
+dist/
+.vs/
+*.user
+dist-standalone/
+*.log
+.idea/
+.vscode/
+*.swp
+Thumbs.db

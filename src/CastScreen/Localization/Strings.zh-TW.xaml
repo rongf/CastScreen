@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- 主視窗 -->
+    <sys:String x:Key="Main.Subtitle">本機 IP：{0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">沒有網路</sys:String>
+    <sys:String x:Key="Main.LargeText">大字</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">大字模式：放大所有文字和按鈕，再按一次還原</sys:String>
+    <sys:String x:Key="Main.Help">說明</sys:String>
+    <sys:String x:Key="Main.Log">記錄</sys:String>
+    <sys:String x:Key="Main.DeviceName">裝置名稱</sys:String>
+    <sys:String x:Key="Main.AutoStart">啟動時自動開始接收</sys:String>
+    <sys:String x:Key="Main.Mode">顯示方式</sys:String>
+    <sys:String x:Key="Main.Window">視窗</sys:String>
+    <sys:String x:Key="Main.Fullscreen">全螢幕</sys:String>
+    <sys:String x:Key="Main.Screen">螢幕</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">跟隨本視窗</sys:String>
+    <sys:String x:Key="Main.ScreenItem">螢幕 {0}{1}（{2}×{3}）</sys:String>
+    <sys:String x:Key="Main.Primary"> · 主螢幕</sys:String>
+    <sys:String x:Key="Main.Size">視窗大小</sys:String>
+    <sys:String x:Key="Main.Topmost">置頂</sys:String>
+    <sys:String x:Key="Main.Resolution">解析度</sys:String>
+    <sys:String x:Key="Main.Fps">影格率</sys:String>
+    <sys:String x:Key="Main.Port">連接埠</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">系統設定</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">安裝</sys:String>
+    <sys:String x:Key="Main.Stop">停止</sys:String>
+
+    <sys:String x:Key="Main.CropNone">不裁剪</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">播放時隱藏本視窗</sys:String>
+    <sys:String x:Key="Main.CropCustom">自訂（{0}）</sys:String>
+    <sys:String x:Key="Player.CropPreset">預設</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">輸入名稱（如 hg-1）儲存為預設，或選擇已有的預設</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">已儲存為預設「{0}」</sys:String>
+    <sys:String x:Key="Tray.Show">顯示設定</sys:String>
+    <sys:String x:Key="Tray.Exit">結束</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · 影音 App</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · Android 鏡像</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">在 iPhone / iPad 開啟 控制中心 → 螢幕鏡像輸出，選擇「{0}」</sys:String>
+    <sys:String x:Key="Main.HowDlna">在影音 App 播放頁點「投放」或「TV」圖示，選擇「{0}」</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Windows 電腦按 Win+K，或 Android 的「無線顯示 / 螢幕鏡像」，選擇這台電腦</sys:String>
+    <sys:String x:Key="Main.CropLand">橫向</sys:String>
+    <sys:String x:Key="Main.CropPort">直向</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">已開啟系統接收端</sys:String>
+
+    <sys:String x:Key="Main.Settings">設定</sys:String>
+    <sys:String x:Key="Main.Start">啟動</sys:String>
+    <sys:String x:Key="Main.Crop">裁剪</sys:String>
+    <sys:String x:Key="Main.Receiver">系統接收端</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">還沒有預設：在框中輸入名稱（如 hg-1），按「完成」即可儲存</sys:String>
+    <sys:String x:Key="Player.CropLock">鎖定視窗比例</sys:String>
+    <sys:String x:Key="Player.CropLockTip">選框保持和播放視窗（全螢幕時為螢幕）相同的長寬比，裁剪後畫面剛好填滿，沒有黑邊</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">刪除預設</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">已刪除預設「{0}」</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">上</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">下</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">左</sys:String>
+    <sys:String x:Key="Main.EdgeRight">右</sys:String>
+
+    <!-- 狀態 -->
+    <sys:String x:Key="Status.Running">執行中</sys:String>
+    <sys:String x:Key="Status.Stopped">未執行</sys:String>
+    <sys:String x:Key="Status.Failed">啟動失敗</sys:String>
+    <sys:String x:Key="Status.Starting">啟動中…</sys:String>
+    <sys:String x:Key="Status.Available">可用</sys:String>
+    <sys:String x:Key="Status.NotInstalled">未安裝</sys:String>
+
+    <!-- 驗證 / 訊息 -->
+    <sys:String x:Key="Err.Title">設定有誤</sys:String>
+    <sys:String x:Key="Err.DeviceName">裝置名稱不能為空</sys:String>
+    <sys:String x:Key="Err.Size">視窗大小無效（最小 320 × 180）</sys:String>
+    <sys:String x:Key="Err.Resolution">解析度格式應為 1920x1080</sys:String>
+    <sys:String x:Key="Err.Fps">影格率應為 1–120</sys:String>
+    <sys:String x:Key="Err.Port">連接埠應為 1024–65535</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen 已在執行。</sys:String>
+    <sys:String x:Key="App.ErrorTitle">CastScreen 錯誤</sys:String>
+
+    <!-- 記錄視窗 -->
+    <sys:String x:Key="Log.Title">執行記錄</sys:String>
+    <sys:String x:Key="Log.OpenFolder">開啟記錄資料夾</sys:String>
+    <sys:String x:Key="Log.Clear">清除</sys:String>
+
+    <!-- 播放視窗 -->
+    <sys:String x:Key="Player.Mute">靜音（M）</sys:String>
+    <sys:String x:Key="Player.Unmute">取消靜音（M）</sys:String>
+    <sys:String x:Key="Player.Volume">音量（↑↓ / 滾輪）</sys:String>
+    <sys:String x:Key="Player.Fullscreen">全螢幕（F11）</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">結束全螢幕（Esc）</sys:String>
+    <sys:String x:Key="Player.Shortcuts">快速鍵</sys:String>
+    <sys:String x:Key="Player.Stop">停止投放並關閉</sys:String>
+    <sys:String x:Key="Player.Muted">已靜音</sys:String>
+    <sys:String x:Key="Player.Unmuted">已取消靜音</sys:String>
+    <sys:String x:Key="Player.VolumeHint">音量 {0}</sys:String>
+    <sys:String x:Key="Player.Failed">播放失敗</sys:String>
+    <sys:String x:Key="Player.SC1.Key">按兩下畫面 / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">全螢幕 ⇄ 視窗</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">結束全螢幕</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">靜音 / 取消靜音</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / 滑鼠滾輪</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">調整音量</sys:String>
+    <sys:String x:Key="Player.SC5.Key">拖曳畫面</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">移動視窗（視窗模式）</sys:String>
+    <sys:String x:Key="Player.SC6.Key">關閉視窗</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">停止投放</sys:String>
+
+    <sys:String x:Key="Player.Crop">裁剪畫面（C）</sys:String>
+    <sys:String x:Key="Player.CropHint">拖曳白框四邊選擇要保留的區域，在框內拖曳可整體移動</sys:String>
+    <sys:String x:Key="Player.CropReset">重設</sys:String>
+    <sys:String x:Key="Player.CropCancel">取消</sys:String>
+    <sys:String x:Key="Player.CropDone">完成</sys:String>
+    <sys:String x:Key="Player.CropSaved">已裁剪（橫向 / 直向分別記住）</sys:String>
+    <sys:String x:Key="Player.CropCleared">已取消裁剪</sys:String>
+    <sys:String x:Key="Player.NoVideo">還沒有畫面，無法裁剪</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">裁剪畫面</sys:String>
+    <sys:String x:Key="Main.ResAuto">跟隨播放螢幕（{0}）</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720（節省頻寬）</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080（建議）</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440（2K）</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160（4K）</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536（iPad 4:3）</sys:String>
+    <sys:String x:Key="Main.ResCustom">自訂…</sys:String>
+
+    <!-- 說明 -->
+    <sys:String x:Key="Help.Title">CastScreen 說明</sys:String>
+    <sys:String x:Key="Help.Cast.Title">如何投放</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac：開啟 控制中心 → 螢幕鏡像輸出，選擇這台電腦的裝置名稱。
+• Android 手機，以及有 DLNA 投放按鈕的影音 App：在播放頁點「投放」或「TV」圖示，選擇裝置名稱。
+• Windows 電腦（Win + K）或 Android「無線顯示」（Miracast）：先在本程式選擇 Miracast（會開啟系統「無線顯示器」），再在另一台裝置上選擇這台電腦。
+• 手機和這台電腦必須在同一個區域網路（同一個 Wi-Fi / 路由器）。</sys:String>
+    <sys:String x:Key="Help.Settings.Title">設定</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• 投放方式：AirPlay / DLNA / Miracast 只選一種，點一下立即切換，只執行選中的那種；狀態右邊的按鈕可以停止 / 啟動。
+• 裝置名稱：手機上看到的名稱。
+• 啟動時自動開始接收：程式一開啟就等待投放。
+• 顯示方式：投放畫面以視窗或全螢幕顯示，以及顯示在哪個螢幕（「跟隨本視窗」表示和這個設定視窗在同一個螢幕）。播放時也可以隨時切換。
+• 視窗大小 / 置頂：視窗模式下的初始大小，以及是否保持在其他視窗上方。
+• 解析度：告訴 iPhone / iPad 的「電視大小」。裝置會按自己的螢幕比例在這個範圍內傳送畫面（iPad 是 4:3，16:9 螢幕會有黑邊）。「跟隨播放螢幕」最省事；越高越清晰，但更耗頻寬。
+• 影格率：60 更流暢；網路不好時選 30。
+• 連接埠（DLNA）：一般不用改；被佔用時會自動換一個。
+• 播放時隱藏本視窗：開始投放時自動隱藏設定視窗，結束播放後再顯示（這樣設定和正在播放的畫面不會不一致）。
+• 裁剪：為目前方式的橫向、直向分別選擇「不裁剪」或某個預設，選擇後立即生效。
+• 裁剪預設：在播放視窗裁剪時輸入名稱（如 hg-1）儲存；在同一個地方可以刪除預設。
+• 鎖定視窗比例：裁剪時勾選（預設勾選），選框保持和播放視窗（全螢幕時為螢幕）相同的長寬比，裁剪後畫面剛好填滿沒有黑邊。
+• 大字：右上角「Aa 大字」放大所有文字和按鈕（包括播放視窗的控制列），方便長輩閱讀；再按一次還原。
+• 設定修改後立即生效（文字方塊在離開或按 Enter 時）。改裝置名稱、解析度、影格率、連接埠會重新啟動接收（正在進行的投放會中斷），其他設定直接套用到正在播放的視窗。</sys:String>
+    <sys:String x:Key="Help.Player.Title">播放視窗</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">移動滑鼠顯示控制列（3 秒後自動隱藏）：
+• 🔊 靜音 / 取消靜音，旁邊是音量滑桿
+• ⛶ 全螢幕 / 結束全螢幕
+• ⌨ 顯示快速鍵
+• ✕ 停止投放並關閉
+• ✂ 裁剪（按 C）：拖曳白框選擇要保留的區域，例如去掉 App 底部的工具列；在「預設」輸入名稱即可儲存，或選擇已有預設。橫向、直向分別儲存，下次自動套用。
+
+快速鍵：按兩下、F11 或 F 切換全螢幕；Esc 結束全螢幕；M 靜音；C 裁剪；↑ ↓ 或滑鼠滾輪調整音量；拖曳畫面移動視窗。</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">找不到裝置？</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• 第一次執行時 Windows 防火牆會詢問：請勾選「私人網路」並允許。如果按了取消，請在「Windows 安全性 → 防火牆 → 允許應用程式通過防火牆」中勾選 CastScreen。
+• 確認手機和電腦在同一個網路。部分路由器的「訪客網路」或「AP 隔離」會阻止裝置被發現。
+• 狀態應顯示「執行中」。如果不是，請點狀態右邊的「啟動」，並查看「記錄」。
+• 仍然不行：點「停止」再點「啟動」，或重新啟動程式。</sys:String>
+</ResourceDictionary>

@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Главное окно -->
+    <sys:String x:Key="Main.Subtitle">Этот ПК: {0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">Нет сети</sys:String>
+    <sys:String x:Key="Main.LargeText">Крупный текст</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">Крупный текст: увеличивает весь текст и кнопки; нажмите ещё раз, чтобы вернуть</sys:String>
+    <sys:String x:Key="Main.Help">Справка</sys:String>
+    <sys:String x:Key="Main.Log">Журнал</sys:String>
+    <sys:String x:Key="Main.DeviceName">Имя</sys:String>
+    <sys:String x:Key="Main.AutoStart">Принимать при запуске</sys:String>
+    <sys:String x:Key="Main.Mode">Показ</sys:String>
+    <sys:String x:Key="Main.Window">Окно</sys:String>
+    <sys:String x:Key="Main.Fullscreen">Полный экран</sys:String>
+    <sys:String x:Key="Main.Screen">Экран</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">Как у этого окна</sys:String>
+    <sys:String x:Key="Main.ScreenItem">Экран {0}{1} ({2}×{3})</sys:String>
+    <sys:String x:Key="Main.Primary"> · основной</sys:String>
+    <sys:String x:Key="Main.Size">Размер</sys:String>
+    <sys:String x:Key="Main.Topmost">Поверх всех окон</sys:String>
+    <sys:String x:Key="Main.Resolution">Разрешение</sys:String>
+    <sys:String x:Key="Main.Fps">Кадр/с</sys:String>
+    <sys:String x:Key="Main.Port">Порт</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">Параметры</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">Установить</sys:String>
+    <sys:String x:Key="Main.Stop">Стоп</sys:String>
+
+    <sys:String x:Key="Main.CropNone">Без обрезки</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">Скрывать это окно во время показа</sys:String>
+    <sys:String x:Key="Main.CropCustom">Своя ({0})</sys:String>
+    <sys:String x:Key="Player.CropPreset">Шаблон</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">Введите имя (например, hg-1), чтобы сохранить шаблон, или выберите существующий</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">Сохранено как шаблон «{0}»</sys:String>
+    <sys:String x:Key="Tray.Show">Показать настройки</sys:String>
+    <sys:String x:Key="Tray.Exit">Выход</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · видеоприложения</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · повтор экрана Android</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">На iPhone / iPad откройте Пункт управления → Повтор экрана и выберите «{0}»</sys:String>
+    <sys:String x:Key="Main.HowDlna">В видео- или музыкальном приложении нажмите значок трансляции или ТВ и выберите «{0}»</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Нажмите Win+K на ПК с Windows или используйте «Беспроводной дисплей / Трансляция экрана» на Android и выберите этот ПК</sys:String>
+    <sys:String x:Key="Main.CropLand">Альбомная</sys:String>
+    <sys:String x:Key="Main.CropPort">Портретная</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">Системный приёмник открыт</sys:String>
+
+    <sys:String x:Key="Main.Settings">Настройки</sys:String>
+    <sys:String x:Key="Main.Start">Запуск</sys:String>
+    <sys:String x:Key="Main.Crop">Обрезка</sys:String>
+    <sys:String x:Key="Main.Receiver">Приёмник</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">Шаблонов пока нет: введите имя (например, hg-1) в поле и нажмите «Готово», чтобы сохранить</sys:String>
+    <sys:String x:Key="Player.CropLock">По форме окна</sys:String>
+    <sys:String x:Key="Player.CropLockTip">Рамка сохраняет пропорции окна просмотра (экрана в полноэкранном режиме), чтобы обрезанное изображение заполняло его без чёрных полос</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">Удалить шаблон</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">Шаблон «{0}» удалён</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">сверху</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">снизу</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">слева</sys:String>
+    <sys:String x:Key="Main.EdgeRight">справа</sys:String>
+
+    <!-- Состояние -->
+    <sys:String x:Key="Status.Running">Работает</sys:String>
+    <sys:String x:Key="Status.Stopped">Выключено</sys:String>
+    <sys:String x:Key="Status.Failed">Ошибка</sys:String>
+    <sys:String x:Key="Status.Starting">Запуск…</sys:String>
+    <sys:String x:Key="Status.Available">Готово</sys:String>
+    <sys:String x:Key="Status.NotInstalled">Не установлено</sys:String>
+
+    <!-- Проверка / сообщения -->
+    <sys:String x:Key="Err.Title">Неверные настройки</sys:String>
+    <sys:String x:Key="Err.DeviceName">Имя устройства не может быть пустым</sys:String>
+    <sys:String x:Key="Err.Size">Неверный размер окна (минимум 320 × 180)</sys:String>
+    <sys:String x:Key="Err.Resolution">Разрешение должно быть в виде 1920x1080</sys:String>
+    <sys:String x:Key="Err.Fps">Кадр/с: от 1 до 120</sys:String>
+    <sys:String x:Key="Err.Port">Порт: от 1024 до 65535</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen уже запущен.</sys:String>
+    <sys:String x:Key="App.ErrorTitle">Ошибка CastScreen</sys:String>
+
+    <!-- Окно журнала -->
+    <sys:String x:Key="Log.Title">Журнал</sys:String>
+    <sys:String x:Key="Log.OpenFolder">Открыть папку журнала</sys:String>
+    <sys:String x:Key="Log.Clear">Очистить</sys:String>
+
+    <!-- Окно просмотра -->
+    <sys:String x:Key="Player.Mute">Без звука (M)</sys:String>
+    <sys:String x:Key="Player.Unmute">Включить звук (M)</sys:String>
+    <sys:String x:Key="Player.Volume">Громкость (↑↓ / колесо)</sys:String>
+    <sys:String x:Key="Player.Fullscreen">Полный экран (F11)</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">Выйти из полного экрана (Esc)</sys:String>
+    <sys:String x:Key="Player.Shortcuts">Сочетания клавиш</sys:String>
+    <sys:String x:Key="Player.Stop">Остановить трансляцию и закрыть</sys:String>
+    <sys:String x:Key="Player.Muted">Звук выключен</sys:String>
+    <sys:String x:Key="Player.Unmuted">Звук включён</sys:String>
+    <sys:String x:Key="Player.VolumeHint">Громкость {0}</sys:String>
+    <sys:String x:Key="Player.Failed">Ошибка воспроизведения</sys:String>
+    <sys:String x:Key="Player.SC1.Key">Двойной щелчок / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">Полный экран ⇄ окно</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">Выйти из полного экрана</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">Выключить / включить звук</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / колесо мыши</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">Громкость</sys:String>
+    <sys:String x:Key="Player.SC5.Key">Перетащить изображение</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">Переместить окно (оконный режим)</sys:String>
+    <sys:String x:Key="Player.SC6.Key">Закрыть окно</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">Остановить трансляцию</sys:String>
+
+    <sys:String x:Key="Player.Crop">Обрезать изображение (C)</sys:String>
+    <sys:String x:Key="Player.CropHint">Перетаскивайте края белой рамки, чтобы выбрать нужную область; перетащите внутри рамки, чтобы сдвинуть её</sys:String>
+    <sys:String x:Key="Player.CropReset">Сброс</sys:String>
+    <sys:String x:Key="Player.CropCancel">Отмена</sys:String>
+    <sys:String x:Key="Player.CropDone">Готово</sys:String>
+    <sys:String x:Key="Player.CropSaved">Обрезано (запоминается отдельно для альбомной / портретной ориентации)</sys:String>
+    <sys:String x:Key="Player.CropCleared">Обрезка снята</sys:String>
+    <sys:String x:Key="Player.NoVideo">Изображения ещё нет, обрезать нельзя</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">Обрезать изображение</sys:String>
+    <sys:String x:Key="Main.ResAuto">Как экран просмотра ({0})</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720 (экономит трафик)</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080 (рекомендуется)</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440 (2K)</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160 (4K)</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536 (iPad 4:3)</sys:String>
+    <sys:String x:Key="Main.ResCustom">Своё…</sys:String>
+
+    <!-- Справка -->
+    <sys:String x:Key="Help.Title">Справка CastScreen</sys:String>
+    <sys:String x:Key="Help.Cast.Title">Как начать трансляцию</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac: откройте Пункт управления → Повтор экрана и выберите имя этого ПК.
+• Телефоны Android и видео- / музыкальные приложения с кнопкой трансляции DLNA: на странице воспроизведения нажмите значок трансляции или ТВ и выберите имя устройства.
+• ПК с Windows (Win + K) или «Беспроводной дисплей» Android (Miracast): сначала выберите Miracast в этом приложении (откроется приложение Windows «Беспроводной дисплей»), затем выберите этот ПК на другом устройстве.
+• Телефон и этот ПК должны быть в одной локальной сети (одна Wi-Fi-сеть / один роутер).</sys:String>
+    <sys:String x:Key="Help.Settings.Title">Настройки</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• Способ трансляции: выберите AirPlay, DLNA или Miracast; щелчок переключает сразу, работает только выбранный. Кнопка рядом с состоянием останавливает / запускает его.
+• Имя устройства: имя, которое видно на телефоне.
+• Принимать при запуске: ждать трансляций сразу после открытия приложения.
+• Показ: в окне или на весь экран, и на каком экране («Как у этого окна» — экран этого окна настроек). Можно менять в любой момент во время показа.
+• Размер / Поверх всех окон: начальный размер в оконном режиме и будет ли окно поверх остальных.
+• Разрешение: «размер телевизора», который сообщается iPhone / iPad. Устройство отправляет изображение в этих пределах в пропорциях своего экрана (у iPad 4:3, поэтому на экране 16:9 будут чёрные полосы). Проще всего «Как экран просмотра»; чем выше, тем чётче, но тем больше трафика.
+• Кадр/с: 60 — плавнее; при слабой сети выберите 30.
+• Порт (DLNA): обычно не меняйте; если он занят, свободный порт выбирается автоматически.
+• Скрывать это окно во время показа: окно настроек скрывается в начале трансляции и появляется после её окончания (чтобы настройки не расходились с тем, что показывается).
+• Обрезка: выберите «Без обрезки» или шаблон для альбомной и портретной ориентации текущего способа; действует сразу.
+• Шаблоны обрезки: при обрезке в окне просмотра введите имя (например, hg-1), чтобы сохранить шаблон; удаляются они там же.
+• По форме окна: при обрезке (включено по умолчанию) рамка сохраняет пропорции окна просмотра (экрана в полноэкранном режиме), и обрезанное изображение заполняет его без чёрных полос.
+• Крупный текст: «Aa Крупный текст» в правом верхнем углу увеличивает весь текст и кнопки (включая панель управления просмотром), чтобы было легче читать; нажмите ещё раз, чтобы вернуть.
+• Настройки применяются сразу (текстовые поля — при выходе из поля или по Enter). Смена имени, разрешения, кадр/с или порта перезапускает приём (текущая трансляция прервётся); остальные настройки сразу применяются к открытому окну просмотра.</sys:String>
+    <sys:String x:Key="Help.Player.Title">Окно просмотра</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">Подвигайте мышью, чтобы показать панель управления (скрывается через 3 секунды):
+• 🔊 Выключить / включить звук, рядом ползунок громкости
+• ⛶ Полный экран / выйти из полного экрана
+• ⌨ Показать сочетания клавиш
+• ✕ Остановить трансляцию и закрыть
+• ✂ Обрезка (клавиша C): перетаскивайте белую рамку, чтобы выбрать нужную область, например скрыть нижнюю панель приложения; введите имя в поле «Шаблон», чтобы сохранить его, или выберите существующий. Сохраняется отдельно для альбомной и портретной ориентации и в следующий раз применяется автоматически.
+
+Сочетания клавиш: двойной щелчок, F11 или F — полный экран; Esc — выйти из полного экрана; M — звук; C — обрезка; ↑ ↓ или колесо мыши — громкость; перетаскивание изображения перемещает окно.</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">Устройство не находится?</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• При первом запуске брандмауэр Windows запросит разрешение: отметьте «Частные сети» и разрешите. Если вы нажали «Отмена», разрешите CastScreen в разделе «Безопасность Windows → Брандмауэр → Разрешить работу с приложением через брандмауэр».
+• Убедитесь, что телефон и ПК в одной сети. «Гостевая сеть» или «изоляция точки доступа» на некоторых роутерах мешает обнаружению.
+• Состояние должно быть «Работает». Если нет, нажмите «Запуск» рядом и посмотрите журнал.
+• Всё ещё не работает: нажмите «Стоп», затем «Запуск», или перезапустите приложение.</sys:String>
+</ResourceDictionary>

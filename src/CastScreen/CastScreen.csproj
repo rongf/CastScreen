@@ -1,0 +1,47 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyTitle>CastScreen 投屏接收器</AssemblyTitle>
+    <Version>1.0.0</Version>
+    <PlatformTarget>x64</PlatformTarget>
+    <ApplicationIcon>Assets/app.ico</ApplicationIcon>
+    <!-- 只打包 64 位 VLC 运行库 -->
+    <VlcWindowsX86Enabled>false</VlcWindowsX86Enabled>
+    <VlcWindowsArm64Enabled>false</VlcWindowsArm64Enabled>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageReference Include="LibVLCSharp.WPF" Version="3.10.2" />
+    <PackageReference Include="VideoLAN.LibVLC.Windows" Version="3.0.24" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- WinForms 只用来做托盘图标：不要全局 using，避免 Application / MessageBox 等与 WPF 重名 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets/app.ico" />
+    <Resource Include="Assets/app.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 许可证和第三方声明随程序一起发布（GPL / LGPL 要求） -->
+    <None Include="..\..\LICENSE" Link="LICENSE" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <None Include="..\..\THIRD-PARTY-NOTICES.md" Link="THIRD-PARTY-NOTICES.md" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- FairPlay 查找表 -->
+    <EmbeddedResource Include="AirPlay\FairPlay\Tables\*.bin" LogicalName="CastScreen.FairPlay.%(Filename).bin" />
+  </ItemGroup>
+
+</Project>

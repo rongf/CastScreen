@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- メインウィンドウ -->
+    <sys:String x:Key="Main.Subtitle">この PC：{0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">ネットワークなし</sys:String>
+    <sys:String x:Key="Main.LargeText">大きな文字</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">大きな文字モード：すべての文字とボタンを拡大します。もう一度クリックで元に戻ります</sys:String>
+    <sys:String x:Key="Main.Help">ヘルプ</sys:String>
+    <sys:String x:Key="Main.Log">ログ</sys:String>
+    <sys:String x:Key="Main.DeviceName">デバイス名</sys:String>
+    <sys:String x:Key="Main.AutoStart">起動時に受信を開始</sys:String>
+    <sys:String x:Key="Main.Mode">表示</sys:String>
+    <sys:String x:Key="Main.Window">ウィンドウ</sys:String>
+    <sys:String x:Key="Main.Fullscreen">全画面</sys:String>
+    <sys:String x:Key="Main.Screen">画面</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">このウィンドウと同じ</sys:String>
+    <sys:String x:Key="Main.ScreenItem">画面 {0}{1}（{2}×{3}）</sys:String>
+    <sys:String x:Key="Main.Primary"> · メイン</sys:String>
+    <sys:String x:Key="Main.Size">サイズ</sys:String>
+    <sys:String x:Key="Main.Topmost">常に手前</sys:String>
+    <sys:String x:Key="Main.Resolution">解像度</sys:String>
+    <sys:String x:Key="Main.Fps">FPS</sys:String>
+    <sys:String x:Key="Main.Port">ポート</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">システム設定</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">インストール</sys:String>
+    <sys:String x:Key="Main.Stop">停止</sys:String>
+
+    <sys:String x:Key="Main.CropNone">なし</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">再生中はこのウィンドウを隠す</sys:String>
+    <sys:String x:Key="Main.CropCustom">カスタム（{0}）</sys:String>
+    <sys:String x:Key="Player.CropPreset">プリセット</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">名前（例：hg-1）を入力してプリセットとして保存、または既存のプリセットを選択</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">プリセット「{0}」として保存しました</sys:String>
+    <sys:String x:Key="Tray.Show">設定を表示</sys:String>
+    <sys:String x:Key="Tray.Exit">終了</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · 動画アプリ</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · Android ミラーリング</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">iPhone / iPad でコントロールセンター → 画面ミラーリングを開き、「{0}」を選択</sys:String>
+    <sys:String x:Key="Main.HowDlna">動画 / 音楽アプリでキャストまたは TV のアイコンをタップし、「{0}」を選択</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Windows PC で Win+K、または Android の「ワイヤレスディスプレイ / 画面ミラーリング」でこの PC を選択</sys:String>
+    <sys:String x:Key="Main.CropLand">横向き</sys:String>
+    <sys:String x:Key="Main.CropPort">縦向き</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">システムの受信アプリを開きました</sys:String>
+
+    <sys:String x:Key="Main.Settings">設定</sys:String>
+    <sys:String x:Key="Main.Start">開始</sys:String>
+    <sys:String x:Key="Main.Crop">トリミング</sys:String>
+    <sys:String x:Key="Main.Receiver">受信アプリ</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">プリセットはまだありません：ボックスに名前（例：hg-1）を入力し「完了」で保存します</sys:String>
+    <sys:String x:Key="Player.CropLock">ウィンドウ比率に固定</sys:String>
+    <sys:String x:Key="Player.CropLockTip">枠をプレーヤーウィンドウ（全画面時は画面）と同じ縦横比に保ち、トリミング後の映像が黒帯なしでぴったり収まります</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">プリセットを削除</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">プリセット「{0}」を削除しました</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">上</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">下</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">左</sys:String>
+    <sys:String x:Key="Main.EdgeRight">右</sys:String>
+
+    <!-- 状態 -->
+    <sys:String x:Key="Status.Running">実行中</sys:String>
+    <sys:String x:Key="Status.Stopped">停止中</sys:String>
+    <sys:String x:Key="Status.Failed">失敗</sys:String>
+    <sys:String x:Key="Status.Starting">起動中…</sys:String>
+    <sys:String x:Key="Status.Available">利用可能</sys:String>
+    <sys:String x:Key="Status.NotInstalled">未インストール</sys:String>
+
+    <!-- 検証 / メッセージ -->
+    <sys:String x:Key="Err.Title">設定が正しくありません</sys:String>
+    <sys:String x:Key="Err.DeviceName">デバイス名を入力してください</sys:String>
+    <sys:String x:Key="Err.Size">ウィンドウサイズが無効です（最小 320 × 180）</sys:String>
+    <sys:String x:Key="Err.Resolution">解像度は 1920x1080 の形式で入力してください</sys:String>
+    <sys:String x:Key="Err.Fps">FPS は 1～120 にしてください</sys:String>
+    <sys:String x:Key="Err.Port">ポートは 1024～65535 にしてください</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen はすでに実行中です。</sys:String>
+    <sys:String x:Key="App.ErrorTitle">CastScreen エラー</sys:String>
+
+    <!-- ログウィンドウ -->
+    <sys:String x:Key="Log.Title">ログ</sys:String>
+    <sys:String x:Key="Log.OpenFolder">ログフォルダーを開く</sys:String>
+    <sys:String x:Key="Log.Clear">クリア</sys:String>
+
+    <!-- プレーヤーウィンドウ -->
+    <sys:String x:Key="Player.Mute">ミュート（M）</sys:String>
+    <sys:String x:Key="Player.Unmute">ミュート解除（M）</sys:String>
+    <sys:String x:Key="Player.Volume">音量（↑↓ / ホイール）</sys:String>
+    <sys:String x:Key="Player.Fullscreen">全画面（F11）</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">全画面を終了（Esc）</sys:String>
+    <sys:String x:Key="Player.Shortcuts">ショートカット</sys:String>
+    <sys:String x:Key="Player.Stop">キャストを停止して閉じる</sys:String>
+    <sys:String x:Key="Player.Muted">ミュートしました</sys:String>
+    <sys:String x:Key="Player.Unmuted">ミュートを解除しました</sys:String>
+    <sys:String x:Key="Player.VolumeHint">音量 {0}</sys:String>
+    <sys:String x:Key="Player.Failed">再生に失敗しました</sys:String>
+    <sys:String x:Key="Player.SC1.Key">ダブルクリック / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">全画面 ⇄ ウィンドウ</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">全画面を終了</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">ミュート / 解除</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / マウスホイール</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">音量調整</sys:String>
+    <sys:String x:Key="Player.SC5.Key">映像をドラッグ</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">ウィンドウを移動（ウィンドウモード）</sys:String>
+    <sys:String x:Key="Player.SC6.Key">ウィンドウを閉じる</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">キャストを停止</sys:String>
+
+    <sys:String x:Key="Player.Crop">映像をトリミング（C）</sys:String>
+    <sys:String x:Key="Player.CropHint">白い枠の辺をドラッグして残す範囲を選択、枠の内側をドラッグで移動</sys:String>
+    <sys:String x:Key="Player.CropReset">リセット</sys:String>
+    <sys:String x:Key="Player.CropCancel">キャンセル</sys:String>
+    <sys:String x:Key="Player.CropDone">完了</sys:String>
+    <sys:String x:Key="Player.CropSaved">トリミングしました（横向き / 縦向きで別々に記憶）</sys:String>
+    <sys:String x:Key="Player.CropCleared">トリミングを解除しました</sys:String>
+    <sys:String x:Key="Player.NoVideo">まだ映像がないため、トリミングできません</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">映像をトリミング</sys:String>
+    <sys:String x:Key="Main.ResAuto">再生画面に合わせる（{0}）</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720（帯域節約）</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080（推奨）</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440（2K）</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160（4K）</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536（iPad 4:3）</sys:String>
+    <sys:String x:Key="Main.ResCustom">カスタム…</sys:String>
+
+    <!-- ヘルプ -->
+    <sys:String x:Key="Help.Title">CastScreen ヘルプ</sys:String>
+    <sys:String x:Key="Help.Cast.Title">キャストの方法</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac：コントロールセンター → 画面ミラーリングを開き、この PC のデバイス名を選択します。
+• Android スマートフォンや、DLNA キャストボタンのある動画 / 音楽アプリ：再生画面のキャストまたは TV アイコンをタップし、デバイス名を選択します。
+• Windows PC（Win + K）や Android の「ワイヤレスディスプレイ」（Miracast）：先にこのアプリで Miracast を選択し（Windows の「ワイヤレスディスプレイ」が開きます）、もう一方のデバイスでこの PC を選択します。
+• スマートフォンとこの PC は同じローカルネットワーク（同じ Wi-Fi / ルーター）に接続する必要があります。</sys:String>
+    <sys:String x:Key="Help.Settings.Title">設定</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• キャスト方式：AirPlay / DLNA / Miracast から 1 つを選びます。クリックするとすぐに切り替わり、選んだものだけが動作します。状態の横のボタンで停止 / 開始できます。
+• デバイス名：スマートフォンに表示される名前です。
+• 起動時に受信を開始：アプリを開いたらすぐにキャストを待ち受けます。
+• 表示：ウィンドウまたは全画面で表示し、どの画面に表示するかを選びます（「このウィンドウと同じ」は設定ウィンドウがある画面）。再生中もいつでも切り替えられます。
+• サイズ / 常に手前：ウィンドウモードの初期サイズと、他のウィンドウより手前に表示するかどうか。
+• 解像度：iPhone / iPad に伝える「テレビのサイズ」です。デバイスは自分の画面の比率でこの範囲内の映像を送ります（iPad は 4:3 なので 16:9 の画面では黒帯が出ます）。「再生画面に合わせる」が簡単です。高いほど鮮明ですが帯域を多く使います。
+• FPS：60 の方が滑らかです。ネットワークが弱い場合は 30 を選びます。
+• ポート（DLNA）：通常は変更不要です。使用中の場合は自動的に空いているポートを選びます。
+• 再生中はこのウィンドウを隠す：キャスト開始時に設定ウィンドウを隠し、再生終了後に再表示します（設定と再生中の映像が食い違わないようにするため）。
+• トリミング：現在の方式の横向き / 縦向きそれぞれに「なし」またはプリセットを選びます。すぐに反映されます。
+• トリミングのプリセット：プレーヤーでトリミングするときに名前（例：hg-1）を入力して保存します。削除も同じ場所で行います。
+• ウィンドウ比率に固定：トリミング時にオン（既定でオン）にすると、枠がプレーヤーウィンドウ（全画面時は画面）と同じ形を保ち、トリミング後の映像が黒帯なしで収まります。
+• 大きな文字：右上の「Aa 大きな文字」ですべての文字とボタン（プレーヤーの操作バーを含む）を拡大し、読みやすくします。もう一度クリックで元に戻ります。
+• 設定はすぐに反映されます（テキストボックスはフォーカスを外すか Enter を押したとき）。デバイス名、解像度、FPS、ポートを変更すると受信が再起動します（進行中のキャストは切断されます）。その他の設定は開いているプレーヤーにそのまま反映されます。</sys:String>
+    <sys:String x:Key="Help.Player.Title">プレーヤーウィンドウ</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">マウスを動かすと操作バーが表示されます（3 秒後に自動で隠れます）：
+• 🔊 ミュート / 解除、横に音量スライダー
+• ⛶ 全画面 / 全画面を終了
+• ⌨ ショートカットを表示
+• ✕ キャストを停止して閉じる
+• ✂ トリミング（C キー）：白い枠をドラッグして残す範囲を選びます（例：アプリ下部のツールバーを隠す）。「プリセット」に名前を入力すると保存、既存のプリセットも選べます。横向き / 縦向きで別々に保存され、次回から自動で適用されます。
+
+ショートカット：ダブルクリック、F11 または F で全画面切り替え、Esc で全画面終了、M でミュート、C でトリミング、↑ ↓ またはマウスホイールで音量、映像をドラッグしてウィンドウを移動。</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">デバイスが見つからない場合</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• 初回起動時に Windows ファイアウォールの確認が表示されます。「プライベート ネットワーク」にチェックを入れて許可してください。キャンセルした場合は「Windows セキュリティ → ファイアウォール → ファイアウォールによるアプリケーションの許可」で CastScreen を許可してください。
+• スマートフォンと PC が同じネットワークにあるか確認してください。ルーターの「ゲストネットワーク」や「AP アイソレーション」は検出を妨げます。
+• 状態が「実行中」になっているか確認してください。なっていない場合は横の「開始」をクリックし、「ログ」を確認してください。
+• それでも解決しない場合：「停止」→「開始」をクリックするか、アプリを再起動してください。</sys:String>
+</ResourceDictionary>

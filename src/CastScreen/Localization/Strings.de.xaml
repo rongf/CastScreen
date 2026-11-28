@@ -1,0 +1,166 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+    <!-- Hauptfenster -->
+    <sys:String x:Key="Main.Subtitle">Dieser PC: {0}</sys:String>
+    <sys:String x:Key="Main.NoNetwork">Kein Netzwerk</sys:String>
+    <sys:String x:Key="Main.LargeText">Große Schrift</sys:String>
+    <sys:String x:Key="Main.LargeTextTip">Große Schrift: alle Texte und Schaltflächen vergrößern; erneut klicken zum Zurücksetzen</sys:String>
+    <sys:String x:Key="Main.Help">Hilfe</sys:String>
+    <sys:String x:Key="Main.Log">Protokoll</sys:String>
+    <sys:String x:Key="Main.DeviceName">Gerätename</sys:String>
+    <sys:String x:Key="Main.AutoStart">Beim Start Empfang starten</sys:String>
+    <sys:String x:Key="Main.Mode">Anzeige</sys:String>
+    <sys:String x:Key="Main.Window">Fenster</sys:String>
+    <sys:String x:Key="Main.Fullscreen">Vollbild</sys:String>
+    <sys:String x:Key="Main.Screen">Bildschirm</sys:String>
+    <sys:String x:Key="Main.ScreenAuto">Wie dieses Fenster</sys:String>
+    <sys:String x:Key="Main.ScreenItem">Bildschirm {0}{1} ({2}×{3})</sys:String>
+    <sys:String x:Key="Main.Primary"> · Haupt</sys:String>
+    <sys:String x:Key="Main.Size">Größe</sys:String>
+    <sys:String x:Key="Main.Topmost">Immer im Vordergrund</sys:String>
+    <sys:String x:Key="Main.Resolution">Auflösung</sys:String>
+    <sys:String x:Key="Main.Fps">FPS</sys:String>
+    <sys:String x:Key="Main.Port">Port</sys:String>
+    <sys:String x:Key="Main.MiracastSettings">Einstellungen</sys:String>
+    <sys:String x:Key="Main.MiracastInstall">Installieren</sys:String>
+    <sys:String x:Key="Main.Stop">Stopp</sys:String>
+
+    <sys:String x:Key="Main.CropNone">Kein Zuschnitt</sys:String>
+
+    <sys:String x:Key="Main.HideWhilePlaying">Fenster während der Wiedergabe ausblenden</sys:String>
+    <sys:String x:Key="Main.CropCustom">Benutzerdefiniert ({0})</sys:String>
+    <sys:String x:Key="Player.CropPreset">Vorlage</sys:String>
+    <sys:String x:Key="Player.CropPresetTip">Namen eingeben (z. B. hg-1), um als Vorlage zu speichern, oder eine vorhandene wählen</sys:String>
+    <sys:String x:Key="Player.CropPresetSaved">Als Vorlage „{0}“ gespeichert</sys:String>
+    <sys:String x:Key="Tray.Show">Einstellungen anzeigen</sys:String>
+    <sys:String x:Key="Tray.Exit">Beenden</sys:String>
+
+    <sys:String x:Key="Main.ProtoAirPlay">iPhone · iPad · Mac</sys:String>
+    <sys:String x:Key="Main.ProtoDlna">Android · Video-Apps</sys:String>
+    <sys:String x:Key="Main.ProtoMiracast">Win+K · Android-Spiegelung</sys:String>
+    <sys:String x:Key="Main.HowAirPlay">Auf dem iPhone / iPad Kontrollzentrum → Bildschirmsynchronisierung öffnen und „{0}“ wählen</sys:String>
+    <sys:String x:Key="Main.HowDlna">In einer Video- / Musik-App auf das Cast- oder TV-Symbol tippen und „{0}“ wählen</sys:String>
+    <sys:String x:Key="Main.HowMiracast">Auf einem Windows-PC Win+K drücken oder unter Android „Drahtlose Anzeige / Bildschirmspiegelung“ verwenden und diesen PC wählen</sys:String>
+    <sys:String x:Key="Main.CropLand">Quer</sys:String>
+    <sys:String x:Key="Main.CropPort">Hoch</sys:String>
+    <sys:String x:Key="Status.MiracastOpened">System-Empfänger geöffnet</sys:String>
+
+    <sys:String x:Key="Main.Settings">Einstellungen</sys:String>
+    <sys:String x:Key="Main.Start">Start</sys:String>
+    <sys:String x:Key="Main.Crop">Zuschnitt</sys:String>
+    <sys:String x:Key="Main.Receiver">Empfänger</sys:String>
+    <sys:String x:Key="Player.CropNoPresets">Noch keine Vorlagen: Namen (z. B. hg-1) ins Feld eingeben und auf „Fertig“ klicken, um eine zu speichern</sys:String>
+    <sys:String x:Key="Player.CropLock">An Fenster anpassen</sys:String>
+    <sys:String x:Key="Player.CropLockTip">Der Rahmen behält das Seitenverhältnis des Wiedergabefensters (im Vollbild: des Bildschirms), damit das zugeschnittene Bild es ohne schwarze Balken ausfüllt</sys:String>
+    <sys:String x:Key="Player.CropDeletePreset">Vorlage löschen</sys:String>
+    <sys:String x:Key="Player.CropPresetDeleted">Vorlage „{0}“ gelöscht</sys:String>
+
+    <sys:String x:Key="Main.EdgeTop">oben</sys:String>
+    <sys:String x:Key="Main.EdgeBottom">unten</sys:String>
+    <sys:String x:Key="Main.EdgeLeft">links</sys:String>
+    <sys:String x:Key="Main.EdgeRight">rechts</sys:String>
+
+    <!-- Status -->
+    <sys:String x:Key="Status.Running">Läuft</sys:String>
+    <sys:String x:Key="Status.Stopped">Aus</sys:String>
+    <sys:String x:Key="Status.Failed">Fehlgeschlagen</sys:String>
+    <sys:String x:Key="Status.Starting">Wird gestartet…</sys:String>
+    <sys:String x:Key="Status.Available">Bereit</sys:String>
+    <sys:String x:Key="Status.NotInstalled">Nicht installiert</sys:String>
+
+    <!-- Prüfung / Meldungen -->
+    <sys:String x:Key="Err.Title">Ungültige Einstellungen</sys:String>
+    <sys:String x:Key="Err.DeviceName">Der Gerätename darf nicht leer sein</sys:String>
+    <sys:String x:Key="Err.Size">Ungültige Fenstergröße (mindestens 320 × 180)</sys:String>
+    <sys:String x:Key="Err.Resolution">Die Auflösung muss wie 1920x1080 aussehen</sys:String>
+    <sys:String x:Key="Err.Fps">FPS muss zwischen 1 und 120 liegen</sys:String>
+    <sys:String x:Key="Err.Port">Der Port muss zwischen 1024 und 65535 liegen</sys:String>
+    <sys:String x:Key="App.AlreadyRunning">CastScreen läuft bereits.</sys:String>
+    <sys:String x:Key="App.ErrorTitle">CastScreen-Fehler</sys:String>
+
+    <!-- Protokollfenster -->
+    <sys:String x:Key="Log.Title">Protokoll</sys:String>
+    <sys:String x:Key="Log.OpenFolder">Protokollordner öffnen</sys:String>
+    <sys:String x:Key="Log.Clear">Leeren</sys:String>
+
+    <!-- Wiedergabefenster -->
+    <sys:String x:Key="Player.Mute">Stumm (M)</sys:String>
+    <sys:String x:Key="Player.Unmute">Ton an (M)</sys:String>
+    <sys:String x:Key="Player.Volume">Lautstärke (↑↓ / Mausrad)</sys:String>
+    <sys:String x:Key="Player.Fullscreen">Vollbild (F11)</sys:String>
+    <sys:String x:Key="Player.ExitFullscreen">Vollbild beenden (Esc)</sys:String>
+    <sys:String x:Key="Player.Shortcuts">Tastenkürzel</sys:String>
+    <sys:String x:Key="Player.Stop">Übertragung beenden und schließen</sys:String>
+    <sys:String x:Key="Player.Muted">Stummgeschaltet</sys:String>
+    <sys:String x:Key="Player.Unmuted">Ton an</sys:String>
+    <sys:String x:Key="Player.VolumeHint">Lautstärke {0}</sys:String>
+    <sys:String x:Key="Player.Failed">Wiedergabe fehlgeschlagen</sys:String>
+    <sys:String x:Key="Player.SC1.Key">Doppelklick / F11 / F</sys:String>
+    <sys:String x:Key="Player.SC1.Desc">Vollbild ⇄ Fenster</sys:String>
+    <sys:String x:Key="Player.SC2.Key">Esc</sys:String>
+    <sys:String x:Key="Player.SC2.Desc">Vollbild beenden</sys:String>
+    <sys:String x:Key="Player.SC3.Key">M</sys:String>
+    <sys:String x:Key="Player.SC3.Desc">Stumm / Ton an</sys:String>
+    <sys:String x:Key="Player.SC4.Key">↑ ↓ / Mausrad</sys:String>
+    <sys:String x:Key="Player.SC4.Desc">Lautstärke</sys:String>
+    <sys:String x:Key="Player.SC5.Key">Bild ziehen</sys:String>
+    <sys:String x:Key="Player.SC5.Desc">Fenster verschieben (Fenstermodus)</sys:String>
+    <sys:String x:Key="Player.SC6.Key">Fenster schließen</sys:String>
+    <sys:String x:Key="Player.SC6.Desc">Übertragung beenden</sys:String>
+
+    <sys:String x:Key="Player.Crop">Bild zuschneiden (C)</sys:String>
+    <sys:String x:Key="Player.CropHint">Ränder des weißen Rahmens ziehen, um den sichtbaren Bereich zu wählen; innen ziehen zum Verschieben</sys:String>
+    <sys:String x:Key="Player.CropReset">Zurücksetzen</sys:String>
+    <sys:String x:Key="Player.CropCancel">Abbrechen</sys:String>
+    <sys:String x:Key="Player.CropDone">Fertig</sys:String>
+    <sys:String x:Key="Player.CropSaved">Zugeschnitten (für Quer- und Hochformat getrennt gespeichert)</sys:String>
+    <sys:String x:Key="Player.CropCleared">Zuschnitt entfernt</sys:String>
+    <sys:String x:Key="Player.NoVideo">Noch kein Bild, Zuschneiden nicht möglich</sys:String>
+    <sys:String x:Key="Player.SC7.Key">C</sys:String>
+    <sys:String x:Key="Player.SC7.Desc">Bild zuschneiden</sys:String>
+    <sys:String x:Key="Main.ResAuto">Wie Wiedergabebildschirm ({0})</sys:String>
+    <sys:String x:Key="Main.Res720">1280×720 (spart Bandbreite)</sys:String>
+    <sys:String x:Key="Main.Res1080">1920×1080 (empfohlen)</sys:String>
+    <sys:String x:Key="Main.Res1440">2560×1440 (2K)</sys:String>
+    <sys:String x:Key="Main.Res2160">3840×2160 (4K)</sys:String>
+    <sys:String x:Key="Main.ResIpad">2048×1536 (iPad 4:3)</sys:String>
+    <sys:String x:Key="Main.ResCustom">Benutzerdefiniert…</sys:String>
+
+    <!-- Hilfe -->
+    <sys:String x:Key="Help.Title">CastScreen-Hilfe</sys:String>
+    <sys:String x:Key="Help.Cast.Title">So wird übertragen</sys:String>
+    <sys:String x:Key="Help.Cast.Body" xml:space="preserve">• iPhone / iPad / Mac: Kontrollzentrum → Bildschirmsynchronisierung öffnen und den Gerätenamen dieses PCs wählen.
+• Android-Telefone sowie Video- / Musik-Apps mit DLNA-Cast-Schaltfläche: auf der Wiedergabeseite auf das Cast- oder TV-Symbol tippen und den Gerätenamen wählen.
+• Windows-PCs (Win + K) oder Android „Drahtlose Anzeige“ (Miracast): zuerst in dieser App Miracast wählen (öffnet die Windows-App „Drahtlose Anzeige“), dann auf dem anderen Gerät diesen PC wählen.
+• Telefon und PC müssen im selben lokalen Netzwerk sein (gleiches WLAN / gleicher Router).</sys:String>
+    <sys:String x:Key="Help.Settings.Title">Einstellungen</sys:String>
+    <sys:String x:Key="Help.Settings.Body" xml:space="preserve">• Übertragungsart: AirPlay, DLNA oder Miracast wählen; ein Klick wechselt sofort, und nur die gewählte läuft. Die Schaltfläche neben dem Status stoppt / startet sie.
+• Gerätename: der Name, der auf dem Telefon angezeigt wird.
+• Beim Start Empfang starten: auf Übertragungen warten, sobald die App geöffnet ist.
+• Anzeige: im Fenster oder im Vollbild anzeigen und auf welchem Bildschirm („Wie dieses Fenster“ = der Bildschirm dieses Einstellungsfensters). Während der Wiedergabe jederzeit umschaltbar.
+• Größe / Immer im Vordergrund: Anfangsgröße im Fenstermodus und ob es über anderen Fenstern bleibt.
+• Auflösung: die dem iPhone / iPad gemeldete „TV-Größe“. Das Gerät sendet ein Bild innerhalb dieser Größe im eigenen Bildschirmformat (iPads sind 4:3, ein 16:9-Bildschirm zeigt also schwarze Balken). „Wie Wiedergabebildschirm“ ist am einfachsten; höhere Werte sind schärfer, brauchen aber mehr Bandbreite.
+• FPS: 60 ist flüssiger; bei schwachem Netzwerk 30 wählen.
+• Port (DLNA): normalerweise nicht ändern; ist er belegt, wird automatisch ein freier gewählt.
+• Fenster während der Wiedergabe ausblenden: Das Einstellungsfenster wird beim Start einer Übertragung ausgeblendet und nach dem Ende der Wiedergabe wieder angezeigt (damit Einstellungen und laufendes Bild nie voneinander abweichen).
+• Zuschnitt: für Quer- und Hochformat der aktuellen Art „Kein Zuschnitt“ oder eine Vorlage wählen; wirkt sofort.
+• Zuschnittvorlagen: beim Zuschneiden im Wiedergabefenster einen Namen (z. B. hg-1) eingeben, um eine zu speichern; gelöscht werden sie an derselben Stelle.
+• An Fenster anpassen: beim Zuschneiden (standardmäßig an) behält der Rahmen die Form des Wiedergabefensters (im Vollbild: des Bildschirms), sodass das zugeschnittene Bild es ohne schwarze Balken ausfüllt.
+• Große Schrift: „Aa Große Schrift“ oben rechts vergrößert alle Texte und Schaltflächen (auch die Wiedergabesteuerung) für bessere Lesbarkeit; erneut klicken zum Zurücksetzen.
+• Einstellungen wirken sofort (Textfelder beim Verlassen oder mit Enter). Änderungen an Gerätename, Auflösung, FPS oder Port starten den Empfang neu (eine laufende Übertragung wird getrennt); andere Einstellungen wirken direkt im geöffneten Wiedergabefenster.</sys:String>
+    <sys:String x:Key="Help.Player.Title">Wiedergabefenster</sys:String>
+    <sys:String x:Key="Help.Player.Body" xml:space="preserve">Maus bewegen, um die Steuerleiste anzuzeigen (verschwindet nach 3 Sekunden):
+• 🔊 Stumm / Ton an, daneben ein Lautstärkeregler
+• ⛶ Vollbild / Vollbild beenden
+• ⌨ Tastenkürzel anzeigen
+• ✕ Übertragung beenden und schließen
+• ✂ Zuschneiden (Taste C): den weißen Rahmen ziehen, um den sichtbaren Bereich zu wählen, z. B. um die untere Leiste einer App auszublenden; unter „Vorlage“ einen Namen eingeben, um sie zu speichern, oder eine vorhandene wählen. Für Quer- und Hochformat getrennt gespeichert und beim nächsten Mal automatisch angewendet.
+
+Tastenkürzel: Doppelklick, F11 oder F wechselt das Vollbild; Esc beendet das Vollbild; M schaltet stumm; C schneidet zu; ↑ ↓ oder das Mausrad ändern die Lautstärke; Bild ziehen verschiebt das Fenster.</sys:String>
+    <sys:String x:Key="Help.Trouble.Title">Gerät nicht gefunden?</sys:String>
+    <sys:String x:Key="Help.Trouble.Body" xml:space="preserve">• Beim ersten Start fragt die Windows-Firewall nach: „Private Netzwerke“ ankreuzen und zulassen. Falls abgebrochen, CastScreen unter „Windows-Sicherheit → Firewall → App durch die Firewall zulassen“ aktivieren.
+• Prüfen, ob Telefon und PC im selben Netzwerk sind. „Gastnetzwerk“ oder „AP-Isolierung“ mancher Router verhindert die Erkennung.
+• Der Status sollte „Läuft“ anzeigen. Wenn nicht, daneben auf „Start“ klicken und das Protokoll prüfen.
+• Klappt es immer noch nicht: „Stopp“ und dann „Start“ klicken oder die App neu starten.</sys:String>
+</ResourceDictionary>
