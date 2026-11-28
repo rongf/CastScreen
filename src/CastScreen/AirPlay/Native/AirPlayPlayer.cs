@@ -32,8 +32,25 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
     private long _baseMicros = long.MinValue;
     private byte[]? _sps, _pps;
     private bool _paramsChanged;
-    private int _srcW, _srcH;
-    private bool _disposed; // 发送端报告的画面尺寸（旋转时立即变化；VLC 自己报告的尺寸会滞后几分钟）
+    private int _srcW, _srcH;     // 发送端报告的画面尺寸（旋转时立即变化；VLC 自己报告的尺寸会滞后几分钟）
+    private bool _disposed;
+
+    // 视频时间戳用本机收到画面的时间，而不是 iPad 的时钟：
+    // 两个时钟的快慢不同，屏幕静止时 iPad 也会停发；用 iPad 的时间戳，VLC 会认为数据“来晚了”，
+    // 调整缓冲后可能一直卡在等待里（画面冻结、声音照常）。用本机时间，时间戳永远和 VLC 的时钟一致。
+    private readonly System.Diagnostics.Stopwatch _videoClock = new();
+    // 最近一个关键帧以来的所有帧：重启视频播放时先喂给新播放器，画面立即恢复，不用等 iPad 的下一个关键帧（可能很久）
+    private readonly List<(byte[] Nals, bool Key)> _gop = [];
+    private long _gopBytes;
+    private bool _gopValid;
+    private const int GopMaxFrames = 3600;
+    private const long GopMaxBytes = 64L * 1024 * 1024;
+    // 看门狗：一直有画面到达、但 VLC 3 秒没有显示新画面时，重启视频播放
+    private Timer? _watchdog;
+    private Media? _videoMedia;
+    private long _framesWritten;
+    private long _lastShown = -1, _framesAtProgress;
+    private DateTime _lastProgress;
     private int _volume = 100;
     private int _generation; // 每次停止 / 新会话 +1，用于丢弃过期的 UI 回调
     private Task _vlcQueue = Task.CompletedTask; // VLC 的播放 / 停止按顺序执行（不能在 UI 线程上调用，会死锁）
@@ -101,10 +118,28 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         {
             if (!Active) return;
             if (_videoWriter == null) return;
-            long ms = ToMs(micros);
-            if (ms < 0) return;
-            _videoWriter.WriteVideo(avccNals, ms, keyframe || _paramsChanged, _sps, _pps);
+            bool key = keyframe || _paramsChanged;
+            if (key)
+            {
+                _gop.Clear();
+                _gopBytes = 0;
+                _gopValid = true;
+            }
+            if (_gopValid)
+            {
+                _gop.Add((avccNals, key));
+                _gopBytes += avccNals.Length;
+                if (_gop.Count > GopMaxFrames || _gopBytes > GopMaxBytes)
+                {
+                    // 关键帧间隔太长：不再缓存（重启时只能等下一个关键帧）
+                    _gop.Clear();
+                    _gopBytes = 0;
+                    _gopValid = false;
+                }
+            }
+            _videoWriter.WriteVideo(avccNals, VideoMs(), key, _sps, _pps);
             _paramsChanged = false;
+            _framesWritten++;
         }
     }
 
@@ -203,6 +238,84 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         _videoWriter = new TsLiveWriter(input.Writer);
         int gen = _generation;
         ShowWindowAndPlay(gen, input, video: true);
+        _lastShown = -1;
+        _lastProgress = DateTime.UtcNow;
+        _framesAtProgress = _framesWritten;
+        _watchdog ??= new Timer(_ => EnqueueVlc(CheckVideo), null, 1000, 1000);
+    }
+
+    /// <summary>视频时间戳（毫秒）：本机收到画面的时间，从第一帧前 200ms 开始。调用方需持有 _gate。</summary>
+    private long VideoMs()
+    {
+        if (!_videoClock.IsRunning) _videoClock.Start();
+        return _videoClock.ElapsedMilliseconds + 200;
+    }
+
+    /// <summary>看门狗（在 VLC 队列里执行，不会和释放同时进行）：画面一直在到达但不再显示时，重启视频播放。</summary>
+    private void CheckVideo()
+    {
+        Media? media;
+        long frames;
+        int gen;
+        lock (_gate)
+        {
+            if (!Active || _videoWriter == null || _videoMedia == null) return;
+            media = _videoMedia;
+            frames = _framesWritten;
+            gen = _generation;
+        }
+        long shown = media.Statistics.DisplayedPictures;
+        var now = DateTime.UtcNow;
+        if (shown != _lastShown)
+        {
+            _lastShown = shown;
+            _framesAtProgress = frames;
+            _lastProgress = now;
+            return;
+        }
+        // 屏幕静止时 iPad 不发画面，不算卡住；收到了新画面（至少 30 帧）却 3 秒没显示才算
+        if (frames - _framesAtProgress >= 30 && now - _lastProgress > TimeSpan.FromSeconds(3))
+        {
+            RestartVideo(gen, frames - _framesAtProgress);
+            _lastShown = -1;
+            _framesAtProgress = frames;
+            _lastProgress = now;
+        }
+    }
+
+    /// <summary>换一个新的视频流重新播放（在 VLC 队列里执行）。先补发最近关键帧以来的画面，新播放器立即有完整画面。</summary>
+    private void RestartVideo(int gen, long stuckFrames)
+    {
+        MediaPlayer player;
+        Media media;
+        LiveMediaInput? oldInput;
+        lock (_gate)
+        {
+            if (gen != _generation || !Active || _videoPlayer == null) return;
+            Log.Warn($"AirPlay 画面停止更新（收到 {stuckFrames} 帧但 3 秒没有显示新画面），重新启动视频播放" +
+                     (_gopValid ? $"，补发最近 {_gop.Count} 帧" : "，等待下一个关键帧"));
+            oldInput = _videoInput;
+            var input = new LiveMediaInput(seekable: false);
+            _videoInput = input;
+            _videoWriter = new TsLiveWriter(input.Writer);
+            if (_gopValid && _gop.Count > 0)
+            {
+                // 补发的帧时间戳紧挨着排到“现在”，之后的实时画面接着往后
+                long t = VideoMs() - _gop.Count;
+                foreach (var (nals, key) in _gop) _videoWriter.WriteVideo(nals, t++, key, _sps, _pps);
+            }
+            else
+            {
+                _paramsChanged = true; // 下一帧带上 SPS / PPS
+            }
+            media = new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+            _media.Add(media);
+            _videoMedia = media;
+            player = _videoPlayer;
+        }
+        // 先结束旧的输入：播放器换媒体前要等旧的读取线程退出，而它在等数据（不结束就会互相等待，队列卡死）
+        oldInput?.Complete();
+        player.Play(media); // 已在 VLC 队列里，锁外调用
     }
 
     private bool StartAudio()
@@ -296,6 +409,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
                         ? new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", ":clock-jitter=0")
                         : new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
                     _media.Add(media);
+                    if (video) _videoMedia = media;
                     if (!video) { player.Volume = _volume; player.Mute = _mute; }
                 }
                 player.Play(media); // 锁外调用，原因同 PlayAudio
@@ -313,6 +427,13 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         _audioInput?.Complete();
         _videoInput = _audioInput = null;
         _paramsChanged = false;
+        _videoMedia = null;
+        _videoClock.Reset();
+        _gop.Clear();
+        _gopBytes = 0;
+        _gopValid = false;
+        _watchdog?.Dispose();
+        _watchdog = null;
 
         var vp = _videoPlayer;
         var ap = _audioPlayer;
