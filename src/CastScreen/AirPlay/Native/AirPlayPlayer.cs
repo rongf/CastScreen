@@ -29,12 +29,12 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
     private string _deviceName = "";
     private bool _mirroring;
     private int _audioCt = 8;
-    private long _baseMicros = long.MinValue;
     private byte[]? _sps, _pps;
     private bool _paramsChanged;
     private int _srcW, _srcH;     // 发送端报告的画面尺寸（旋转时立即变化；VLC 自己报告的尺寸会滞后几分钟）
     private bool _disposed;
 
+    // 本机时间轴（视频和声音共用，保证二者对齐）。
     // 视频时间戳用本机收到画面的时间，而不是 iPad 的时钟：
     // 两个时钟的快慢不同，屏幕静止时 iPad 也会停发；用 iPad 的时间戳，VLC 会认为数据“来晚了”，
     // 调整缓冲后可能一直卡在等待里（画面冻结、声音照常）。用本机时间，时间戳永远和 VLC 的时钟一致。
@@ -81,7 +81,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
             _deviceName = deviceName;
             _mirroring = mirroring;
             _audioCt = 8;
-            _baseMicros = long.MinValue;
+            ResetAudioSync();
             _sps = _pps = null;
             _srcW = _srcH = 0;
         }
@@ -151,8 +151,8 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
             if (_mirroring && _videoWriter == null) return; // 镜像：等画面开始后再出声
             if (_audioCt == -1) return; // 不支持的音频格式：已警告过，丢弃
             if (_audioWriter == null && !StartAudio()) return;
-            long ms = ToMs(micros);
-            if (ms < 0) return;
+            long ms = AudioMs(micros);
+            if (ms < 0) return; // 丢弃（来晚了，或者为了追上进度）
             _audioWriter!.WriteBlock(MkvLiveWriter.AudioTrack, ms, true, frame);
         }
     }
@@ -212,12 +212,6 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
 
     // ================= 播放 =================
 
-    private long ToMs(long micros)
-    {
-        // 共同时间基准：第一个到达的数据往前留 200ms
-        if (_baseMicros == long.MinValue) _baseMicros = micros - 200_000;
-        return (micros - _baseMicros) / 1000;
-    }
 
     private static MkvLiveWriter.AudioInfo? AudioInfoFor(int ct) => ct switch
     {
@@ -245,10 +239,120 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
     }
 
     /// <summary>视频时间戳（毫秒）：本机收到画面的时间，从第一帧前 200ms 开始。调用方需持有 _gate。</summary>
-    private long VideoMs()
+    private long VideoMs() => ClockMs() + TargetLeadMs;
+
+    /// <summary>本机时间轴（毫秒，从第一个画面 / 声音到达开始）。调用方需持有 _gate。</summary>
+    private long ClockMs()
     {
         if (!_videoClock.IsRunning) _videoClock.Start();
-        return _videoClock.ElapsedMilliseconds + 200;
+        return _videoClock.ElapsedMilliseconds;
+    }
+
+    // ---- 声音同步 ----
+    // 声音的时间戳沿用 iPad 的采样时间（保证连续、不出杂音），但用一个偏移量对齐到本机时间轴，
+    // 目标是和视频一样“到达后约 200ms 播放”。两种情况会让声音越来越落后于画面，都在这里纠正：
+    //  1. Wi-Fi 卡顿后声音包成批迟到：VLC 会加大缓冲并且不再减小（日志 “pts_delay increased”）。
+    //     这里把赶不上播放的包直接丢掉，缓冲就不会被加大。
+    //  2. iPad 和电脑的时钟快慢不同：领先越来越多就丢几个包追上；持续落后就重新对齐一次。
+    private const long TargetLeadMs = 200, MinLeadMs = 60, MaxLeadMs = 450;
+    private long? _audioOffsetMs;
+    private long _lastAudioSenderMs = long.MinValue, _lastAudioMs = long.MinValue;
+    private DateTime _audioLateSince = DateTime.MinValue;
+    private long _audioDropped, _audioResyncs, _audioRestarts;
+    // 卡顿后 VLC 会把声音缓冲永久加大（声音落后于画面），而且无法从外部调小：卡顿过后重启声音播放，缓冲回到正常
+    private bool _audioRestartPending;
+    private DateTime _lastAudioRestart = DateTime.MinValue;
+
+    private void ResetAudioSync(bool counters = true)
+    {
+        _audioOffsetMs = null;
+        _lastAudioSenderMs = _lastAudioMs = long.MinValue;
+        _audioLateSince = DateTime.MinValue;
+        _audioRestartPending = false;
+        if (counters) _audioDropped = _audioResyncs = _audioRestarts = 0;
+    }
+
+    /// <summary>发现声音包来晚了（网络卡顿）：稍后重启一次声音播放（最多每 2 秒一次）。调用方需持有 _gate。</summary>
+    private void ScheduleAudioRestart()
+    {
+        if (_audioRestartPending || DateTime.UtcNow - _lastAudioRestart < TimeSpan.FromSeconds(2)) return;
+        _audioRestartPending = true;
+        int gen = _generation;
+        // 等这一阵迟到的包过去再重启
+        _ = Task.Delay(300).ContinueWith(_ => EnqueueVlc(() => RestartAudio(gen)));
+    }
+
+    /// <summary>换一个新的声音流重新播放（在 VLC 队列里执行），VLC 的缓冲回到初始的小值。</summary>
+    private void RestartAudio(int gen)
+    {
+        MediaPlayer player;
+        Media media;
+        LiveMediaInput? oldInput;
+        lock (_gate)
+        {
+            _audioRestartPending = false;
+            if (gen != _generation || !Active || _audioPlayer == null || _audioWriter == null) return;
+            var info = AudioInfoFor(_audioCt);
+            if (info == null) return;
+            oldInput = _audioInput;
+            var input = new LiveMediaInput(seekable: true);
+            _audioInput = input;
+            _audioWriter = new MkvLiveWriter(input.Writer);
+            _audioWriter.WriteHeader(null, info);
+            ResetAudioSync(counters: false); // 新的流重新对齐到“到达后 200ms 播放”
+            _audioRestarts++;
+            _lastAudioRestart = DateTime.UtcNow;
+            media = new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+            _media.Add(media);
+            player = _audioPlayer;
+            player.Volume = _volume;
+            player.Mute = _mute;
+        }
+        oldInput?.Complete(); // 先结束旧输入，否则换媒体时会互相等待
+        player.Play(media);
+    }
+
+    /// <summary>声音包在本机时间轴上的时间戳；返回 -1 表示丢弃这个包。调用方需持有 _gate。</summary>
+    private long AudioMs(long senderMicros)
+    {
+        long senderMs = senderMicros / 1000;
+        long now = ClockMs();
+        _audioOffsetMs ??= now + TargetLeadMs - senderMs;
+        long duration = _lastAudioSenderMs == long.MinValue ? 0 : Math.Clamp(senderMs - _lastAudioSenderMs, 0, 100);
+        _lastAudioSenderMs = senderMs;
+
+        long ms = senderMs + _audioOffsetMs.Value;
+        long lead = ms - now;
+        if (lead < MinLeadMs)
+        {
+            var t = DateTime.UtcNow;
+            if (_audioLateSince == DateTime.MinValue) _audioLateSince = t;
+            if (t - _audioLateSince < TimeSpan.FromSeconds(1))
+            {
+                _audioDropped++; // 成批迟到的包：丢掉，后面准时的包照常播放
+                ScheduleAudioRestart();
+                return -1;
+            }
+            // 持续落后（不是一阵卡顿）：重新对齐，之后的声音按时播放
+            _audioOffsetMs += TargetLeadMs - lead;
+            ms = now + TargetLeadMs;
+            _audioResyncs++;
+            _audioLateSince = DateTime.MinValue;
+        }
+        else
+        {
+            _audioLateSince = DateTime.MinValue;
+            if (lead > MaxLeadMs)
+            {
+                // 领先太多（声音会比画面晚）：丢掉这个包，并把时间轴往回拉它的长度，后面的包接着连续
+                _audioOffsetMs -= duration;
+                _audioDropped++;
+                return -1;
+            }
+        }
+        if (ms <= _lastAudioMs) return -1; // 时间戳必须递增
+        _lastAudioMs = ms;
+        return ms;
     }
 
     /// <summary>看门狗（在 VLC 队列里执行，不会和释放同时进行）：画面一直在到达但不再显示时，重启视频播放。</summary>
@@ -429,6 +533,9 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         _paramsChanged = false;
         _videoMedia = null;
         _videoClock.Reset();
+        if (_audioDropped > 0 || _audioResyncs > 0)
+            Log.Info($"AirPlay 声音同步：为保持与画面同步丢弃 {_audioDropped} 个声音包，重新对齐 {_audioResyncs} 次，重启声音播放 {_audioRestarts} 次");
+        ResetAudioSync();
         _gop.Clear();
         _gopBytes = 0;
         _gopValid = false;
