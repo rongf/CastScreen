@@ -73,6 +73,7 @@ public partial class PlayerWindow : Window
         Loaded += (_, _) =>
         {
             Video.MediaPlayer = mediaPlayer;
+            BlackenVideoHost();
             _ready.TrySetResult();
             ShowControls();
         };
@@ -727,4 +728,25 @@ public partial class PlayerWindow : Window
         base.OnClosed(e);
         if (!_closingByCode) UserClosed?.Invoke();
     }
+
+    /// <summary>
+    /// LibVLCSharp 的视频宿主是一个系统 "static" 窗口，没有画面时（VLC 的视频窗口还没建好 / 刚重建）
+    /// 显示系统默认的浅灰色，看起来像白屏。改成黑色矩形（SS_BLACKRECT）。
+    /// </summary>
+    private void BlackenVideoHost()
+    {
+        if (Video.Template?.FindName("PART_PlayerHost", Video) is not System.Windows.Interop.HwndHost host || host.Handle == IntPtr.Zero)
+            return;
+        const int GWL_STYLE = -16, SS_TYPEMASK = 0x1F, SS_BLACKRECT = 0x04;
+        long style = GetWindowLongPtr(host.Handle, GWL_STYLE).ToInt64();
+        SetWindowLongPtr(host.Handle, GWL_STYLE, new IntPtr((style & ~SS_TYPEMASK) | SS_BLACKRECT));
+        InvalidateRect(host.Handle, IntPtr.Zero, true);
+    }
+
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "GetWindowLongPtrW")]
+    private static extern IntPtr GetWindowLongPtr(IntPtr hWnd, int index);
+    [System.Runtime.InteropServices.DllImport("user32.dll", EntryPoint = "SetWindowLongPtrW")]
+    private static extern IntPtr SetWindowLongPtr(IntPtr hWnd, int index, IntPtr value);
+    [System.Runtime.InteropServices.DllImport("user32.dll")]
+    private static extern bool InvalidateRect(IntPtr hWnd, IntPtr rect, bool erase);
 }

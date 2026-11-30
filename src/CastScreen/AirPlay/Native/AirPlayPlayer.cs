@@ -51,6 +51,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
     private long _framesWritten;
     private long _lastShown = -1, _framesAtProgress;
     private DateTime _lastProgress;
+    private bool _restartSkippedLogged;
     private int _volume = 100;
     private int _generation; // 每次停止 / 新会话 +1，用于丢弃过期的 UI 回调
     private Task _vlcQueue = Task.CompletedTask; // VLC 的播放 / 停止按顺序执行（不能在 UI 线程上调用，会死锁）
@@ -118,8 +119,9 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         {
             if (!Active) return;
             if (_videoWriter == null) return;
-            bool key = keyframe || _paramsChanged;
-            if (key)
+            bool key = keyframe || _paramsChanged; // 带上 SPS / PPS
+            // 只有真正的关键帧（IDR）才能作为补发的起点：从普通帧开始补发，新播放器解不出画面
+            if (keyframe)
             {
                 _gop.Clear();
                 _gopBytes = 0;
@@ -255,6 +257,11 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
     //     这里把赶不上播放的包直接丢掉，缓冲就不会被加大。
     //  2. iPad 和电脑的时钟快慢不同：领先越来越多就丢几个包追上；持续落后就重新对齐一次。
     private const long TargetLeadMs = 200, MinLeadMs = 60, MaxLeadMs = 450;
+
+    // VLC 读到“来晚了”的时间戳时（电脑忙、Wi-Fi 卡顿等），默认会清空解码器并加大缓冲。
+    // 清空后 H.264 解码器要等下一个关键帧才出画面，而 iPad 镜像很久才发一个关键帧：画面冻结 / 白屏。
+    // clock-jitter 设为负数时，VLC 改为只重新对齐时钟，不清空解码器（见 VLC 3 es_out.c 的 ES_OUT_SET_GROUP_PCR）。
+    private const string NoFlushOnLate = ":clock-jitter=-1";
     private long? _audioOffsetMs;
     private long _lastAudioSenderMs = long.MinValue, _lastAudioMs = long.MinValue;
     private DateTime _audioLateSince = DateTime.MinValue;
@@ -302,7 +309,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
             ResetAudioSync(counters: false); // 新的流重新对齐到“到达后 200ms 播放”
             _audioRestarts++;
             _lastAudioRestart = DateTime.UtcNow;
-            media = new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+            media = new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", NoFlushOnLate);
             _media.Add(media);
             player = _audioPlayer;
             player.Volume = _volume;
@@ -396,23 +403,25 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         lock (_gate)
         {
             if (gen != _generation || !Active || _videoPlayer == null) return;
-            Log.Warn($"AirPlay 画面停止更新（收到 {stuckFrames} 帧但 3 秒没有显示新画面），重新启动视频播放" +
-                     (_gopValid ? $"，补发最近 {_gop.Count} 帧" : "，等待下一个关键帧"));
+            if (!_gopValid || _gop.Count == 0)
+            {
+                // 没有从关键帧开始的完整画面可补发：重启后要等 iPad 的下一个关键帧（可能很久），期间只有黑屏，
+                // 不如保留当前播放器（可能自己恢复）。看门狗之后还会再检查。
+                if (!_restartSkippedLogged)
+                    Log.Warn($"AirPlay 画面停止更新（收到 {stuckFrames} 帧但 3 秒没有显示新画面），没有可补发的关键帧，暂不重启视频播放");
+                _restartSkippedLogged = true;
+                return;
+            }
+            _restartSkippedLogged = false;
+            Log.Warn($"AirPlay 画面停止更新（收到 {stuckFrames} 帧但 3 秒没有显示新画面），重新启动视频播放，补发最近 {_gop.Count} 帧");
             oldInput = _videoInput;
             var input = new LiveMediaInput(seekable: false);
             _videoInput = input;
             _videoWriter = new TsLiveWriter(input.Writer);
-            if (_gopValid && _gop.Count > 0)
-            {
-                // 补发的帧时间戳紧挨着排到“现在”，之后的实时画面接着往后
-                long t = VideoMs() - _gop.Count;
-                foreach (var (nals, key) in _gop) _videoWriter.WriteVideo(nals, t++, key, _sps, _pps);
-            }
-            else
-            {
-                _paramsChanged = true; // 下一帧带上 SPS / PPS
-            }
-            media = new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+            // 补发的帧时间戳紧挨着排到“现在”，之后的实时画面接着往后
+            long t = VideoMs() - _gop.Count;
+            foreach (var (nals, key) in _gop) _videoWriter.WriteVideo(nals, t++, key, _sps, _pps);
+            media = new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", NoFlushOnLate);
             _media.Add(media);
             _videoMedia = media;
             player = _videoPlayer;
@@ -463,7 +472,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
                 player = _audioPlayer ??= new MediaPlayer(VlcRuntime.Instance);
                 player.Volume = _volume;
                 player.Mute = _mute;
-                media = new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+                media = new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", NoFlushOnLate);
                 _media.Add(media);
             }
             // 在锁外调用 Play：它可能要等 UI 线程，而 UI 线程上的音量 / 关闭窗口操作会拿 _gate（互相等待会卡死）。
@@ -510,8 +519,8 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
                 {
                     if (gen != _generation) return;
                     media = video
-                        ? new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", ":clock-jitter=0")
-                        : new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", ":clock-jitter=0");
+                        ? new Media(VlcRuntime.Instance, input, ":demux=ts", ":file-caching=0", ":network-caching=0", NoFlushOnLate)
+                        : new Media(VlcRuntime.Instance, input, ":demux=mkv", ":file-caching=0", ":network-caching=0", NoFlushOnLate);
                     _media.Add(media);
                     if (video) _videoMedia = media;
                     if (!video) { player.Volume = _volume; player.Mute = _mute; }
@@ -539,6 +548,7 @@ public sealed class AirPlayPlayer : IAirPlaySink, IPlayerAudio, IDisposable
         _gop.Clear();
         _gopBytes = 0;
         _gopValid = false;
+        _restartSkippedLogged = false;
         _watchdog?.Dispose();
         _watchdog = null;
 
