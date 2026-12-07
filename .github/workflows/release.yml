@@ -1,104 +1,113 @@
 name: Release
 
-# Builds a release when a version tag is pushed (e.g. `git tag v1.1.0 && git push origin v1.1.0`),
-# signs it with SignPath when that is configured, and attaches the zip to a GitHub release.
+# Publishes a GitHub release automatically after every successful CI run on main.
 #
-# Code signing (SignPath Foundation) is used only when the repository variable
-# SIGNPATH_ORGANIZATION_ID is set. Required configuration (Settings → Secrets and variables → Actions):
-#   secret   SIGNPATH_API_TOKEN          API token of a SignPath user with submitter rights
-#   variable SIGNPATH_ORGANIZATION_ID    SignPath organization ID
-#   variable SIGNPATH_PROJECT_SLUG       e.g. CastScreen
-#   variable SIGNPATH_SIGNING_POLICY     e.g. release-signing
-# Until then, releases are published unsigned.
+# Version: the patch number of the latest vX.Y.Z tag goes up by one (v1.0.1 → v1.0.2).
+# To start a new minor/major version, set <Version> in src/CastScreen/CastScreen.csproj higher
+# than the latest tag (e.g. 1.1.0) and that version is used as is.
+#
+# No release is made when nothing that goes into the program changed since the last release
+# (only src/, LICENSE and THIRD-PARTY-NOTICES.md count; README or workflow edits do not).
+# "Run workflow" on the Actions tab releases the tip of main regardless.
 on:
-  push:
-    tags: ['v*']
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
+# One release at a time, so two quick pushes never pick the same version number.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
 jobs:
   release:
-    runs-on: windows-latest   # SignPath requires GitHub-hosted runners for open-source projects
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push')
+    runs-on: windows-latest
     permissions:
-      contents: write   # create the GitHub release
-      actions: read     # SignPath reads the workflow artifact
+      contents: write   # create the tag and the GitHub release
     env:
-      SIGNING: ${{ vars.SIGNPATH_ORGANIZATION_ID != '' }}
+      SHA: ${{ github.event.workflow_run.head_sha || github.sha }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
-
-      - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: 10.0.x
+          ref: ${{ env.SHA }}
+          fetch-depth: 0   # all tags and history, for the version number and release notes
 
-      - name: Version from tag
+      - name: Decide version
         id: ver
         shell: pwsh
         run: |
-          $v = "${{ github.ref_name }}".TrimStart('v')
-          if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must look like v1.2.3, got ${{ github.ref_name }}" }
+          git fetch origin main --quiet
+          if ((git rev-parse origin/main) -ne $env:SHA) {
+            Write-Host "A newer commit is on main; its own run will release it."
+            "skip=true" >> $env:GITHUB_OUTPUT; exit 0
+          }
+          if (git tag --points-at $env:SHA -l 'v*') {
+            Write-Host "This commit is already released."
+            "skip=true" >> $env:GITHUB_OUTPUT; exit 0
+          }
+
+          $tags = git tag -l 'v*' | Where-Object { $_ -match '^v\d+\.\d+\.\d+$' } |
+                  ForEach-Object { [version]$_.Substring(1) } | Sort-Object -Descending
+          $last = $tags | Select-Object -First 1
+          $csproj = [version](Select-Xml -Path src/CastScreen/CastScreen.csproj -XPath '//Version').Node.InnerText
+
+          if ($last -and '${{ github.event_name }}' -ne 'workflow_dispatch') {
+            $changed = git diff --name-only "v$last" $env:SHA |
+                       Where-Object { $_ -like 'src/*' -or $_ -eq 'LICENSE' -or $_ -eq 'THIRD-PARTY-NOTICES.md' }
+            if (-not $changed) {
+              Write-Host "Nothing in the program changed since v$last; no release."
+              "skip=true" >> $env:GITHUB_OUTPUT; exit 0
+            }
+          }
+
+          $v = if (-not $last -or $csproj -gt $last) { $csproj } else { [version]::new($last.Major, $last.Minor, $last.Build + 1) }
+          Write-Host "Releasing v$v (previous: v$last)"
+          "skip=false" >> $env:GITHUB_OUTPUT
           "version=$v" >> $env:GITHUB_OUTPUT
+          "previous=$(if ($last) { "v$last" })" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/setup-dotnet@v4
+        if: steps.ver.outputs.skip != 'true'
+        with:
+          dotnet-version: 10.0.x
 
       - name: Publish
-        run: dotnet publish src/CastScreen -c Release -r win-x64 --self-contained false -p:Version=${{ steps.ver.outputs.version }} -warnaserror -o dist
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet publish src/CastScreen -c Release -r win-x64 --self-contained false -p:Version=${{ steps.ver.outputs.version }} -warnaserror -o pkg/CastScreen
 
-      - name: Remove debug symbols
-        shell: pwsh
-        run: Get-ChildItem dist -Recurse -Filter *.pdb | Remove-Item
-
-      # ---------- Code signing (only when SignPath is configured) ----------
-      - name: Upload unsigned build for signing
-        if: env.SIGNING == 'true'
-        id: upload-unsigned
-        uses: actions/upload-artifact@v4
-        with:
-          name: CastScreen-unsigned
-          path: dist/
-
-      - name: Sign with SignPath (needs manual approval in SignPath)
-        if: env.SIGNING == 'true'
-        uses: signpath/github-action-submit-signing-request@v3
-        with:
-          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
-          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
-          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
-          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY }}
-          github-artifact-id: ${{ steps.upload-unsigned.outputs.artifact-id }}
-          wait-for-completion: true
-          wait-for-completion-timeout-in-seconds: 86400   # leave a day for the manual approval
-          output-artifact-directory: signed
-          parameters: |
-            version: "${{ steps.ver.outputs.version }}"
-
-      - name: Use signed files
-        if: env.SIGNING == 'true'
-        shell: pwsh
-        run: |
-          Remove-Item dist -Recurse -Force
-          Move-Item signed dist
-
-      # ---------- Package and publish ----------
       - name: Zip
+        if: steps.ver.outputs.skip != 'true'
         shell: pwsh
         run: |
-          New-Item -ItemType Directory pkg/CastScreen -Force | Out-Null
-          Copy-Item dist/* pkg/CastScreen -Recurse
+          Get-ChildItem pkg -Recurse -Filter *.pdb | Remove-Item
           Compress-Archive pkg/CastScreen CastScreen-${{ steps.ver.outputs.version }}-win-x64.zip -CompressionLevel Optimal
 
       - name: Create GitHub release
-        env:
-          GH_TOKEN: ${{ github.token }}
+        if: steps.ver.outputs.skip != 'true'
         shell: pwsh
         run: |
-          $zip = "CastScreen-${{ steps.ver.outputs.version }}-win-x64.zip"
-          $signed = if ($env:SIGNING -eq 'true') { 'This build is code-signed (SignPath Foundation).' } else { 'This build is not code-signed yet: if Windows shows "Windows protected your PC", click **More info → Run anyway**.' }
+          $v = '${{ steps.ver.outputs.version }}'
+          $prev = '${{ steps.ver.outputs.previous }}'
+          $zip = "CastScreen-$v-win-x64.zip"
+          $range = if ($prev) { "$prev..$env:SHA" } else { $env:SHA }
+          $changes = (git log $range --no-merges --pretty='- %s') -join "`n"
           $notes = @"
           Download **$zip**, extract the whole ``CastScreen`` folder and run ``CastScreen.exe``.
           Requires Windows 10 / 11 (64-bit) and the [.NET 10 Desktop Runtime (x64)](https://dotnet.microsoft.com/download/dotnet/10.0).
 
-          $signed
+          This build is not code-signed: if Windows shows "Windows protected your PC", click **More info → Run anyway**.
 
-          See the [README](https://github.com/${{ github.repository }}#readme) for details.
+          ### Changes
+          $changes
           "@
-          gh release create "${{ github.ref_name }}" $zip --title "CastScreen ${{ steps.ver.outputs.version }}" --notes $notes --verify-tag
+          $notes | Set-Content notes.md -Encoding utf8
+          gh release create "v$v" $zip --target $env:SHA --title "CastScreen $v" --notes-file notes.md --latest

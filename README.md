@@ -20,7 +20,7 @@ Get the latest zip from [Releases](https://github.com/rongf/CastScreen/releases)
 (requires the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0), see below).
 
 If Windows shows **"Windows protected your PC"**, click **More info → Run anyway**. Releases are not code-signed yet,
-so Windows SmartScreen warns about them; see [Code signing policy](#code-signing-policy).
+so Windows SmartScreen warns about them; see [Releases](#releases).
 
 ## Requirements to run
 
@@ -125,17 +125,12 @@ Bug reports, translations and code are welcome: see [CONTRIBUTING.md](CONTRIBUTI
 Questions go to [Discussions](https://github.com/rongf/CastScreen/discussions); security problems should be reported privately (see [SECURITY.md](SECURITY.md)).
 This project follows a [Code of Conduct](CODE_OF_CONDUCT.md).
 
-## Code signing policy
+## Releases
 
-Releases are built from this repository by [GitHub Actions](.github/workflows/release.yml); nothing is built or signed on a personal computer.
-Signing is being set up with SignPath Foundation (application pending); until then releases are unsigned.
-Once approved: free code signing provided by [SignPath.io](https://about.signpath.io), certificate by [SignPath Foundation](https://signpath.org).
-
-- Committers and reviewers: [rongf](https://github.com/rongf)
-- Approvers: [rongf](https://github.com/rongf)
-
-Changes from anyone else are merged only through reviewed pull requests, and every signed release is approved manually.
-Only CastScreen's own binaries (`CastScreen.exe`, `CastScreen.dll`) are signed; third-party libraries are shipped unchanged.
+Every change to the program that lands on `main` and passes CI is built by [GitHub Actions](.github/workflows/release.yml)
+and published as a new release automatically; nothing is built on a personal computer.
+Releases are not code-signed, so Windows SmartScreen may warn the first time you run one.
+Changes from anyone else are merged only through reviewed pull requests.
 
 **Privacy:** This program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it.
 CastScreen only answers devices on your local network that you cast from, and only plays the addresses those devices send it.
