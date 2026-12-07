@@ -75,7 +75,7 @@ jobs:
           "version=$v" >> $env:GITHUB_OUTPUT
           "previous=$(if ($last) { "v$last" })" >> $env:GITHUB_OUTPUT
 
-      - uses: actions/setup-dotnet@v4
+      - uses: actions/setup-dotnet@v6
         if: steps.ver.outputs.skip != 'true'
         with:
           dotnet-version: 10.0.x
